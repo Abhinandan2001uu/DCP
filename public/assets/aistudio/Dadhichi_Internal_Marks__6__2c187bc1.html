@@ -1,0 +1,1015 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body><title>Dadhichi Internal Marks</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky top bar, tabbed workspace, wide ruled tables like a paper mark register. */
+:root{
+  --bg:#f2f5f3; --surface:#ffffff; --surface2:#e9efec; --ink:#0f2a2b; --muted:#587072; --line:#d3dfdb;
+  --accent:#0b6b6b; --accent-ink:#ffffff; --accent-soft:#d7ece9;
+  --ok:#17744a; --ok-soft:#dcf1e5; --warn:#a85a05; --warn-soft:#fbe9cf; --bad:#b3261e; --bad-soft:#fadcd9;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif; --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1819; --surface:#132425; --surface2:#1b3132; --ink:#e4f0ee; --muted:#93aeab; --line:#27403f;
+  --accent:#4fc3b9; --accent-ink:#06201f; --accent-soft:#17403f;
+  --ok:#5fd193; --ok-soft:#14372a; --warn:#f0b062; --warn-soft:#3d2c10; --bad:#ff8a80; --bad-soft:#431c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1819; --surface:#132425; --surface2:#1b3132; --ink:#e4f0ee; --muted:#93aeab; --line:#27403f;
+  --accent:#4fc3b9; --accent-ink:#06201f; --accent-soft:#17403f;
+  --ok:#5fd193; --ok-soft:#14372a; --warn:#f0b062; --warn-soft:#3d2c10; --bad:#ff8a80; --bad-soft:#431c19; color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 40px}
+h1,h2,h3{font-family:var(--font-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:20px} h3{font-size:16px}
+.wrap{max-width:1180px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;min-width:0;margin-right:auto}
+.brand b{font:700 17px var(--font-display)} .brand span{font-size:12px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.chip.live i{background:var(--ok)} .chip.local i{background:var(--warn)}
+.btn{border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:7px;font-weight:600}
+.btn:hover{background:var(--surface2)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.bad{color:var(--bad);border-color:var(--bad)}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin:16px 0 14px;border-bottom:1px solid var(--line)}
+.tab{border:0;background:none;padding:9px 14px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--accent);border-color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.panel+.panel{margin-top:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)} .small{font-size:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted);min-width:0}
+input[type=text],input[type=password],input[type=number],input[type=datetime-local],select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:8px 10px;color:var(--ink);min-width:0;width:100%}
+select{width:auto;max-width:100%}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 13px;font-weight:600;color:var(--muted);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface);max-width:100%}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--surface2);position:sticky;top:0;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.p-ok{background:var(--ok-soft);color:var(--ok)} .p-warn{background:var(--warn-soft);color:var(--warn)} .p-bad{background:var(--bad-soft);color:var(--bad)} .p-none{background:var(--surface2);color:var(--muted)} .p-acc{background:var(--accent-soft);color:var(--accent)}
+.note{padding:10px 14px;border-radius:8px;font-size:13px;border:1px solid var(--line);background:var(--surface2)}
+.note.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.note.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.note.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.auth{max-width:460px;margin:44px auto 0}
+.auth .panel{display:flex;flex-direction:column;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font:700 26px var(--font-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.mk{width:84px;text-align:right;font-family:var(--font-mono);padding:5px 8px}
+.mk.bad{border-color:var(--bad);background:var(--bad-soft)}
+.mk.ab{color:var(--warn);font-weight:700}
+.savebar{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);z-index:4;margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.bs td,.bs th{padding:5px 8px;font-size:13px} .bs td.s1,.bs th.s1{position:sticky;left:0;min-width:56px;max-width:56px;background:var(--surface);z-index:1} .bs td.s2,.bs th.s2{position:sticky;left:56px;background:var(--surface);z-index:1;border-right:1px solid var(--line)} .bs th.s1,.bs th.s2{background:var(--surface2);z-index:2} .bs th.r2:not(.s1):not(.s2){position:static}
+.bs td.ab{color:var(--warn);font-weight:700}
+.bs .sep{border-left:2px solid var(--line)}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 80px);z-index:50;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:max-content;max-width:92vw}
+.toast{background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast.bad{background:var(--bad);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.flag{border-left:3px solid var(--warn)}
+details summary{cursor:pointer;font-weight:600}
+.auth3{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:26px;align-items:start}
+.auth3 .panel{display:flex;flex-direction:column;gap:12px;margin:0!important}
+.auth3 .panel h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero{margin-top:26px} .hero h1{font-size:24px} .hero p{margin:4px 0 0;color:var(--muted)}
+textarea{resize:vertical;font-family:var(--font-body)}
+.qbox{border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.qbox+.qbox{margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px}
+.opts label{display:flex;align-items:center;gap:6px}
+.opts label b{width:22px;color:var(--muted)}
+.paperbox{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:28px;max-width:800px;margin:0 auto;font:14px/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+@media (max-width:560px){.tab{padding:8px 10px}.auth{margin-top:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+
+<div id="app"><div class="wrap"><p class="muted" style="padding-top:60px">Loading…</p></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+'use strict';
+var DEFAULTS = {"subjects": {"1": [{"code": "BP101T", "name": "Basics of Python Programming for Pharmaceutical Sciences (Theory)"}, {"code": "BP102T", "name": "General Pharmacy (Theory)"}, {"code": "BP103T", "name": "Healthcare Psychology and Communication Skills (Theory)"}, {"code": "BP104T", "name": "Human Anatomy, Physiology and Pathophysiology I (Theory)"}, {"code": "BP105T", "name": "Introduction to Pharmacognosy (Theory)"}, {"code": "BP106T", "name": "Pharmaceutical Inorganic and Analytical Chemistry (Theory)"}, {"code": "BP107P", "name": "General Pharmacy (Practical)"}, {"code": "BP108P", "name": "Healthcare Psychology and Communication Skills (Practical)"}, {"code": "BP109P", "name": "Human Anatomy, Physiology and Pathophysiology I (Practical)"}, {"code": "BP110P", "name": "Introduction to Pharmacognosy (Practical)"}, {"code": "BP111P", "name": "Pharmaceutical Inorganic and Analytical Chemistry (Practical)"}], "2": [{"code": "BP201T", "name": "Applied Biostatistics and Data Analytics for Pharmaceutical Sciences (Theory)"}, {"code": "BP202T", "name": "Biochemistry (Theory)"}, {"code": "BP203T", "name": "Human Anatomy, Physiology and Pathophysiology II (Theory)"}, {"code": "BP204T", "name": "Pharmaceutical Organic Chemistry (Theory)"}, {"code": "BP205T", "name": "Pharmacognosy and Phytochemistry (Theory)"}, {"code": "BP206T", "name": "Physical Pharmaceutics (Theory)"}, {"code": "BP207P", "name": "Biochemistry (Practical)"}, {"code": "BP208P", "name": "Human Anatomy, Physiology and Pathophysiology II (Practical)"}, {"code": "BP209P", "name": "Pharmaceutical Organic Chemistry (Practical)"}, {"code": "BP210P", "name": "Pharmacognosy and Phytochemistry (Practical)"}, {"code": "BP211P", "name": "Physical Pharmaceutics (Practical)"}, {"code": "BP212P AEC1", "name": "Communication Skills"}, {"code": "BP212P AEC2", "name": "Mental Well-Being, Stress & Conflict Management"}, {"code": "BP212P AEC3", "name": "Fundamentals of Computer Operations"}], "3": [{"code": "BP301T", "name": "Introduction to Machine Learning in Pharmaceutical Sciences (Theory)"}, {"code": "BP302T", "name": "Environmental Sciences (Theory)"}, {"code": "BP303T", "name": "Ethics and Universal Human Values (Theory)"}, {"code": "BP304T", "name": "General Pharmacology (Theory)"}, {"code": "BP305T", "name": "Heterocyclic Compounds and Stereochemistry (Theory)"}, {"code": "BP306T", "name": "Pharmaceutical Dosage Forms I (Theory)"}, {"code": "BP307T", "name": "Pharmaceutical Engineering (Theory)"}, {"code": "BP308T", "name": "Pharmaceutical Microbiology (Theory)"}, {"code": "BP309P", "name": "General Pharmacology (Practical)"}, {"code": "BP310P", "name": "Heterocyclic Compounds and Stereochemistry (Practical)"}, {"code": "BP311P", "name": "Pharmaceutical Dosage Forms I (Practical)"}, {"code": "BP312P AEC1", "name": "Nutraceuticals and Functional Foods"}, {"code": "BP312P AEC2", "name": "Food Analysis"}, {"code": "BP312P AEC3", "name": "Yoga and Life Sciences"}], "4": [{"code": "BP401T", "name": "Herbal Drug Technology (Theory)"}, {"code": "BP402T", "name": "Medicinal Chemistry (Theory)"}, {"code": "BP403T", "name": "Pharmaceutical Biotechnology (Theory)"}, {"code": "BP404T", "name": "Social Pharmacy and Public Health (Theory)"}, {"code": "BP405T", "name": "Systemic Pharmacology I (Theory)"}, {"code": "BP406P", "name": "Herbal Drug Technology (Practical)"}, {"code": "BP407P", "name": "Medicinal Chemistry (Practical)"}, {"code": "BP408P", "name": "Pharmaceutical Biotechnology (Practical)"}, {"code": "BP409P", "name": "Social Pharmacy and Public Health (Practical)"}, {"code": "BP410P", "name": "Systemic Pharmacology I (Practical)"}, {"code": "BP411I", "name": "Internship (Mandatory)"}], "5": [{"code": "BP501T", "name": "Biomedicinal Chemistry (Theory)"}, {"code": "BP502T", "name": "Industrial Pharmacognosy (Theory)"}, {"code": "BP503T", "name": "Innovation and Startup Ecosystem (Theory)"}, {"code": "BP504T", "name": "Pharmaceutical Dosage Form II (Theory)"}, {"code": "BP505T", "name": "Pharmaceutical Quality Assurance (Theory)"}, {"code": "BP506T", "name": "Systemic Pharmacology II (Theory)"}, {"code": "BP507P", "name": "Biomedicinal Chemistry (Practical)"}, {"code": "BP508P", "name": "Industrial Pharmacognosy (Practical)"}, {"code": "BP509P", "name": "Pharmaceutical Dosage Form II (Practical)"}, {"code": "BP510P", "name": "Systemic Pharmacology II (Practical)"}], "6": [{"code": "BP601T", "name": "Advanced Pharmacognosy (Theory)"}, {"code": "BP602T", "name": "Biopharmaceutics and Pharmacokinetics (Theory)"}, {"code": "BP603T", "name": "Intellectual Property Rights (Theory)"}, {"code": "BP604T", "name": "AI Applications in Pharmaceutical Sciences (Theory)"}, {"code": "BP605T", "name": "Pharmaceutical Analysis (Theory)"}, {"code": "BP606T", "name": "Pharmaceutical Jurisprudence (Theory)"}, {"code": "BP607T AEC1", "name": "Green Chemistry"}, {"code": "BP607T AEC2", "name": "Materiovigilance and Hemovigilance"}, {"code": "BP607T AEC3", "name": "Scientific Writing"}, {"code": "BP607T AEC4", "name": "Drug Store and Business Management"}, {"code": "BP607T AEC5", "name": "Career Building in Cultivation of Medicinal Plants"}, {"code": "BP607T AEC6", "name": "Active Pharmaceutical Ingredients and Excipient Sciences"}, {"code": "BP608P", "name": "Biopharmaceutics and Pharmacokinetics (Practical)"}, {"code": "BP609P", "name": "Pharmaceutical Analysis (Practical)"}, {"code": "BP610P SEC1", "name": "Computer-Aided Drug Design"}, {"code": "BP610P SEC2", "name": "Validation Analytical Method Development"}, {"code": "BP610P SEC3", "name": "Principles of Preclinical Studies"}, {"code": "BP611P VAC1", "name": "Process Analytical Technology (PAT)"}, {"code": "BP611P VAC2", "name": "QbD in Formulation Science"}, {"code": "BP612I", "name": "Internship (Mandatory)"}], "7": [], "8": [{"code": "BP801T", "name": "Ethical Considerations and Translational Applications of AI in Pharmacy (Theory)"}, {"code": "BP802T", "name": "Clinical Pharmacotherapeutics (Theory)"}, {"code": "BP803T", "name": "Industrial Pharmacy and Facility Design (Theory)"}, {"code": "BP804T", "name": "Pharmaceutical Management (Theory)"}, {"code": "BP805T", "name": "Sterile Dosage Forms and Novel Drug Delivery System (Theory)"}, {"code": "BP806T AEC1", "name": "Pharmaceutical Packaging"}, {"code": "BP806T AEC2", "name": "Supply Chain Management"}, {"code": "BP806T AEC3", "name": "Industrial Safety and Waste Management"}, {"code": "BP806T AEC4", "name": "Traditional Healing Practices of India"}, {"code": "BP806T AEC5", "name": "Futuristic Pharma through AR/VR: Pharma 4.0"}, {"code": "BP806T AEC6", "name": "Herbal Cosmetics for Industry Perspective"}, {"code": "BP807P", "name": "Pharmaceutical Marketing Skills (Practical)"}, {"code": "BP808P", "name": "Sterile Dosage Forms and Novel Drug Delivery System (Practical)"}, {"code": "BP809P VAC1", "name": "Cleaning Validation"}, {"code": "BP809P VAC2", "name": "Basic Training in Aseptic Handling Techniques"}, {"code": "BP809P VAC3", "name": "Impurity Profiling"}, {"code": "BP810RP", "name": "Research Project"}]}, "students": [["ABHIJIT BARIK", "2026-10-12"], ["ABHIJIT LENKA", "2026-09-28"], ["ACHYUTA RANJAN SWAIN", "2026-10-03"], ["AMRUTA PRIYADARSHINI DASH", "2026-10-03"], ["ANANYA SAMAL", "2026-09-26"], ["ANIMESH SRICHANDAN NAYAK", "2026-09-28"], ["ANKIT DAS", "2026-09-28"], ["ANKITA PATRA", "2026-10-07"], ["ANWESHA ARPITA", "2026-10-05"], ["ARATI PALEI", "2026-10-03"], ["ARPITA PRIYADARSHINI HOTA", "2026-09-21"], ["ARPITA SAHOO", "2026-09-26"], ["ASHUTOSH PANDA", "2026-10-07"], ["ASTHIK SWAIN", "2026-09-28"], ["AVIPSHA MOHAPATRA", "2026-10-10"], ["AYUSH KUMAR SAHOO", "2026-09-21"], ["BIJAN KUMAR DALAI", "2026-10-12"], ["BINOD TRIPATHY", "2026-09-29"], ["BISWABHUSAN NAYAK", "2026-09-28"], ["BISWAJEET DAS", "2026-09-26"], ["DEBENDRA BEHERA", "2026-09-29"], ["DEBI PRASAD MOHARANA", "2026-09-28"], ["DIBYAJYOTI NAIK", "2026-09-22"], ["DIBYAJYOTI PARIDA", "2026-10-03"], ["DIPTIMAYEE MALIK", "2026-10-01"], ["HIMADRI PARIDA", "2026-10-12"], ["HRUSIKESH SAHOO", "2026-09-28"], ["ITISH SETHI", "2026-09-21"], ["JAGADISH MOHANTY", "2026-10-05"], ["JANMEJAYA JENA", "2026-10-01"], ["JIVAN JYOTI SETHY", "2026-10-13"], ["KRISHNA ABHISEK DAS", "2026-09-26"], ["KRUTINANDAN BEHERA", "2026-09-28"], ["LIPSA PRIYADARSHANI JENA", "2026-10-03"], ["LISHARANI SAHOO", "2026-09-26"], ["LOTAKABINDU BEHERA", "2026-10-05"], ["MITRABHANU DAS", "2026-10-05"], ["MOTIRANJAN JENA", "2026-10-07"], ["MUKESH KUMAR MOHANTA", "2026-10-03"], ["NARAYAN ROUT", "2026-09-30"], ["NIHAR RANJAN ROUT", "2026-09-21"], ["NIKITA ROUTRAY", ""], ["NILADRI KUMAR SATAPATHY", "2026-10-05"], ["OMM PRAKASH DAS", "2026-09-26"], ["OMM PRAKASH MUDULI", "2026-09-28"], ["PALAK PRIYADARSINI LENKA", "2026-10-03"], ["PINAKI SWAIN", "2026-10-09"], ["PIYUSH PRADHAN", "2026-09-22"], ["PRACHI PRATIKSHYA BEHERA", "2026-10-10"], ["PRAGATI BEHERA", "2026-09-30"], ["PRATYUSH PRAGYAN PRUSTY", "2026-09-30"], ["PRATYUSH RANJAN BHOL", "2026-09-21"], ["PRIYADARSAN DHAL", "2026-10-05"], ["PRIYANKA PALLAVI PRIYADARSINI", "2026-10-03"], ["PRIYANSHI PRIYADARSHINI NAYAK", "2026-09-30"], ["RAJESH KUMAR SAHOO", "2026-10-05"], ["ROHAN PRIT SAHOO", "2026-09-28"], ["ROSAN SAHU", "2026-09-29"], ["ROSHAN KUMAR SAHOO", "2026-10-05"], ["SAI SANKAR KHATEI", "2026-09-26"], ["SAKTI PRASAD NAYAK", "2026-09-29"], ["SALINI SMRUTIREKHA", "2026-10-05"], ["SANCHITA DASH", "2026-10-06"], ["SANGRAM PARIDA", "2026-10-03"], ["SANKALPA ROUT", "2026-10-07"], ["SASWATI BEURA", "2026-10-05"], ["SATYAJIT BARIK", "2026-09-30"], ["SATYAJIT DAS", "2026-10-09"], ["SK IRFAN", "2026-10-09"], ["SOMYA RANJAN SWAIN", "2026-10-06"], ["SOUBHAGYA RANJAN PARIDA", "2026-09-30"], ["SOUMYA RANJAN BEHERA", "2026-10-03"], ["SOUMYA RANJAN JENA", "2026-09-26"], ["SOUMYA RANJAN SAHOO", "2026-09-28"], ["SOUMYARANJAN NAYAK", "2026-09-29"], ["SOUMYASHREE KHILAR", "2026-10-03"], ["SUBHAM KUMAR SETHI", "2026-10-05"], ["SUBHAM SAHOO", "2026-10-03"], ["SUBHAM SAMAL", "2026-09-28"], ["SUBHANKHYA RATH", "2026-09-26"], ["SUBHASHREE CHOUDHURY", "2026-10-01"], ["SUBHRAJIT BEHERA", "2026-09-30"], ["SUBHRANSHU SEKHAR PATRA", "2026-10-01"], ["SUDESHNA PRIYADARSINI", "2026-09-28"], ["SUDIPTA SEKHAR SAHOO", "2026-10-12"], ["SUJATA JENA", "2026-10-05"], ["SUMBUL AZIZ", "2026-09-29"], ["SUMBUL SAYEBA", "2026-10-07"], ["SUMIT KUMAR BEHERA", "2026-10-03"], ["SUSHREE SUBHASMITA NAIK", "2026-10-03"], ["SUVANKAR MOHAPATRA", "2026-10-01"], ["SUVASHMITA PARIDA", "2026-10-12"], ["SUVENDU PARHI", "2026-09-28"], ["SWADESH KUMAR DAS", "2026-09-28"], ["SWAGATIKA MAJHI", "2026-10-06"], ["SWAGATIKA SETHY", "2026-10-05"], ["SWAPNA JENA", "2026-09-28"], ["SWARUP RANJAN SAHOO", "2026-10-03"], ["SWASTI SAUJANYA BAL", "2026-10-09"], ["TAMANNA PRIYADARSHINI", "2026-10-05"], ["TANMAYA DASH", "2026-10-12"], ["TAPAN KUMAR PATRA", "2026-09-23"], ["TAPAS PRADHAN", "2026-09-28"], ["UMAKANTA NAIK", "2026-10-05"], ["YANGYASENI MALLA", "2026-09-28"]]};
+var DEFAULT_COLLEGE = 'Dadhichi College of Pharmacy';
+var ROMAN = ['','I','II','III','IV','V','VI','VII','VIII'];
+var COLS = ['cfg','students','teachers','assign','marks','ctl','log','papers'];
+
+/* ---------- helpers ---------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s||'').trim().toLowerCase().replace(/\s+/g,' ')}
+function slug(s){return String(s).trim().replace(/[^A-Za-z0-9_\-.]+/g,'-').replace(/^-+|-+$/g,'')||'x'}
+var mem={};
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return mem[k]==null?null:mem[k]}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
+function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return mem['s'+k]==null?null:mem['s'+k]}}
+function ssSet(k,v){try{if(v==null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){mem['s'+k]=v}}
+function fmt(ms){if(!ms)return '—';return new Date(ms).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}
+function fmtDate(iso){if(!iso)return '';var p=iso.split('-');return p.length===3?p[2]+'-'+p[1]+'-'+p[0]:iso}
+function toLocalInput(ms){if(!ms)return '';var d=new Date(ms-new Date(ms).getTimezoneOffset()*60000);return d.toISOString().slice(0,16)}
+function fromLocalInput(v){return v?new Date(v).getTime():0}
+function rel(ms){var d=ms-Date.now(),a=Math.abs(d),m=Math.floor(a/60000),h=Math.floor(m/60),dd=Math.floor(h/24);var t=dd>0?dd+'d '+(h%24)+'h':h>0?h+'h '+(m%60)+'m':m+'m';return d>=0?t+' left':'closed '+t+' ago'}
+async function hash(pw){var data=new TextEncoder().encode('dcp::'+pw);try{var h=await crypto.subtle.digest('SHA-256',data);return Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('')}catch(e){var x=5381;data.forEach(function(b){x=((x<<5)+x+b)>>>0});return 'f'+x.toString(16)}}
+function toast(msg,bad){var t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=msg;$('#toast').appendChild(t);setTimeout(function(){t.remove()},bad?5000:2600)}
+function rid(){return Math.random().toString(36).slice(2,8)}
+
+/* ---------- state ---------- */
+var S={};COLS.forEach(function(c){S[c]={}});
+var mode='local',canWrite=true,ready=false,dbh=null,myUid=null;
+var sess=null;try{sess=JSON.parse(ssGet('dcp_sess')||'null')}catch(e){}
+var V={ttab:'entry',atab:'dash',sem:+(ssGet('dcp_sem')||1),int:+(ssGet('dcp_int')||1),sheet:null,mine:false,bsMode:'both',bsq:'',stSem:1,logFlag:false,loginMode:'login'};
+var D=null; // draft of open sheet
+var pending=false,rafId=0;
+
+/* ---------- persistence ---------- */
+function persist(){lsSet('dcp_data',JSON.stringify(S))}
+function changed(){
+  if(rafId)return;
+  rafId=requestAnimationFrame(function(){rafId=0;
+    if(!ready)return;
+    if(V.sheet&&D){refreshSheetMeta();return}
+    if(V.paper&&PF)return;
+    var a=document.activeElement;
+    if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&$('#app').contains(a)){pending=true;return}
+    render();
+  });
+}
+var P={
+  async init(){
+    var db=null;
+    try{if(window.claude&&window.claude.use){db=await Promise.race([window.claude.use('db'),new Promise(function(r){setTimeout(function(){r(null)},7000)})])}}catch(e){db=null}
+    if(db){
+      mode='cloud';dbh=db;
+      try{var u=await window.claude.use('user');var c=u&&await u.can('data.write');if(c===false)canWrite=false;myUid=u?await u.id():null}catch(e){}
+      var loaded={},count=0;
+      await new Promise(function(resolve){
+        var to=setTimeout(resolve,9000);
+        COLS.forEach(function(c){
+          var q=c==='log'?db.collection(c).orderBy('ts','desc').limit(400):db.collection(c);
+          function done(){if(!loaded[c]){loaded[c]=1;if(++count>=COLS.length){clearTimeout(to);resolve()}}}
+          q.onSnapshot(function(snap){var m={};snap.docs.forEach(function(d){m[d.id]=d.data()});S[c]=m;done();if(ready)changed()},function(){done()});
+        });
+      });
+    }else{
+      mode='local';
+      try{var raw=lsGet('dcp_data');if(raw){var o=JSON.parse(raw);COLS.forEach(function(c){S[c]=o[c]||{}})}}catch(e){}
+      window.addEventListener('storage',function(e){if(e.key==='dcp_data'&&e.newValue){try{var o=JSON.parse(e.newValue);COLS.forEach(function(c){S[c]=o[c]||{}});changed()}catch(x){}}});
+    }
+  },
+  async set(col,id,data){
+    if(!canWrite)throw {code:'view_only'};
+    if(mode==='cloud'){await dbh.collection(col).doc(id).set(data)}
+    else{S[col][id]=data;persist();changed()}
+  },
+  async del(col,id){
+    if(mode==='cloud'){await dbh.collection(col).doc(id).delete()}
+    else{delete S[col][id];persist();changed()}
+  }
+};
+async function safe(fn){try{var r=await fn();return r===undefined?true:r}catch(e){toast(e&&e.code==='view_only'?'You have view-only access. Ask the admin for Contributor access.':'Could not save. Check your connection and try again.',true);console.error(e);return undefined}}
+
+/* ---------- data accessors ---------- */
+function cfg(){return S.cfg.main||null}
+function subjects(sem){var c=cfg();return (c&&c.subjects&&c.subjects[sem])||[]}
+function sid(sub){return slug(sub.code)}
+function students(sem){return (S.students['s'+sem]&&S.students['s'+sem].list)||[]}
+function K(sem,int,id){return sem+'_'+int+'_'+id}
+function tname(id){return S.teachers[id]?S.teachers[id].name:''}
+function assigned(sem,id){return S.assign[sem+'_'+id]||null}
+function me(){return sess&&sess.role==='teacher'?sess.id:null}
+function isAdmin(){return sess&&sess.role==='admin'}
+function actor(){return isAdmin()?'Admin':(tname(me())||'Teacher')}
+function entered(sem,int,id){var m=S.marks[K(sem,int,id)];if(!m||!m.marks)return 0;var n=0;students(sem).forEach(function(s){var v=m.marks[s.roll];if(v!==undefined&&v!=='')n++});return n}
+function fillState(sem,int,id){var n=entered(sem,int,id),t=students(sem).length;if(!n)return 'none';return t&&n>=t?'done':'part'}
+function lockState(sem,int,id){
+  var c=S.ctl[K(sem,int,id)]||{},w=((cfg()&&cfg().windows)||{})[sem+'_'+int]||{},t=Date.now();
+  if(c.unlockUntil&&t<c.unlockUntil)return {open:true,why:'ext',at:c.unlockUntil};
+  if(c.locked)return {open:false,why:'admin'};
+  if(w.open&&t<w.open)return {open:false,why:'early',at:w.open};
+  if(w.close&&t>w.close)return {open:false,why:'closed',at:w.close};
+  return {open:true,why:w.close?'window':'free',at:w.close||0};
+}
+function lockPill(ls){
+  if(ls.why==='ext')return '<span class="pill p-warn">Reopened · <span class="cd" data-t="'+ls.at+'">'+rel(ls.at)+'</span></span>';
+  if(ls.open)return ls.at?'<span class="pill p-ok">Open · <span class="cd" data-t="'+ls.at+'">'+rel(ls.at)+'</span></span>':'<span class="pill p-ok">Open</span>';
+  if(ls.why==='early')return '<span class="pill p-none">Opens '+esc(fmt(ls.at))+'</span>';
+  return '<span class="pill p-bad">Locked</span>';
+}
+function fillPill(st){return st==='done'?'<span class="pill p-ok">Complete</span>':st==='part'?'<span class="pill p-warn">In progress</span>':'<span class="pill p-none">Not started</span>'}
+async function logAct(o){o.ts=Date.now();o.who=actor();o.role=isAdmin()?'admin':'teacher';try{await P.set('log',o.ts+'-'+rid(),JSON.parse(JSON.stringify(o)))}catch(e){}}
+function parseMark(v,max){
+  v=String(v==null?'':v).trim();if(v==='')return {ok:true,val:''};
+  if(/^(ab|a|absent)$/i.test(v))return {ok:true,val:'AB'};
+  if(!/^\d+(\.\d{1,2})?$/.test(v))return {ok:false};
+  var n=parseFloat(v);if(max&&n>max)return {ok:false,over:true};
+  return {ok:true,val:String(n)};
+}
+function parseMax(v){v=String(v==null?'':v).trim();if(!/^\d+(\.\d{1,2})?$/.test(v))return null;var n=parseFloat(v);return n>0&&n<=1000?n:null}
+
+/* ---------- file helpers ---------- */
+async function saveFile(name,data,mime){
+  try{
+    if(window.claude&&window.claude.use){
+      var d=await window.claude.use('downloads');
+      if(d){try{await d.save({filename:name,data:data});toast('File ready: '+name)}catch(e2){if(e2&&e2.code==='rejected_extension'&&/\.doc$/.test(name)){await d.save({filename:name.replace(/\.doc$/,'.html'),data:data});toast('Saved as a web page. Open it in Word.')}else throw e2}return}
+    }
+  }catch(e){if(e&&e.code==='declined')return}
+  var blob=new Blob([data],{type:mime||'application/octet-stream'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+}
+function sheetRows(sem){
+  var subs=subjects(sem),st=students(sem),c=cfg();
+  var head=['Roll','Name'],maxr=['','Max marks'];
+  subs.forEach(function(s){[1,2].forEach(function(i){head.push(s.code+' I'+i);var m=S.marks[K(sem,i,sid(s))];maxr.push(m&&m.max?m.max:'')})});
+  head.push('Total I1','Max I1','Total I2','Max I2');
+  var rows=[[(c?c.college:DEFAULT_COLLEGE)+' – Semester '+ROMAN[sem]+' – Internal Marks'],[],head,maxr];
+  st.forEach(function(s){
+    var r=[s.roll,s.name],t1=0,t2=0,m1=0,m2=0;
+    subs.forEach(function(sub){[1,2].forEach(function(i){
+      var m=S.marks[K(sem,i,sid(sub))],v=m&&m.marks?m.marks[s.roll]:undefined;
+      if(v===undefined||v==='')r.push('');else if(v==='AB')r.push('AB');else{var n=parseFloat(v);r.push(n);if(i===1){t1+=n}else{t2+=n}}
+      if(m&&m.max&&v!==undefined&&v!==''&&v!=='AB'){if(i===1)m1+=m.max;else m2+=m.max}
+    })});
+    r.push(m1?t1:'',m1||'',m2?t2:'',m2||'');rows.push(r);
+  });
+  return rows;
+}
+async function exportExcel(sems){
+  var name=(cfg()?cfg().college:DEFAULT_COLLEGE).replace(/[^A-Za-z0-9 ]/g,'')+' Internal Marks'+(sems.length===1?' Sem '+ROMAN[sems[0]]:'')+'.xlsx';
+  if(window.XLSX){
+    var wb=XLSX.utils.book_new();
+    sems.forEach(function(s){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sheetRows(s)),'Sem '+ROMAN[s])});
+    await saveFile(name,XLSX.write(wb,{type:'array',bookType:'xlsx'}),'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  }else{
+    var csv=sheetRows(sems[0]).map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(',')}).join('\n');
+    await saveFile(name.replace('.xlsx','.csv'),csv,'text/csv');
+  }
+}
+function exportJSON(scope){
+  var data={};COLS.forEach(function(c){data[c]={}});
+  if(scope==='mine'){
+    var id=me();
+    Object.keys(S.marks).forEach(function(k){if(S.marks[k].teacherId===id)data.marks[k]=S.marks[k]});
+    if(S.teachers[id])data.teachers[id]=S.teachers[id];
+    if(S.papers[id])data.papers[id]=S.papers[id];
+    Object.keys(S.assign).forEach(function(k){if(S.assign[k].teacher===id)data.assign[k]=S.assign[k]});
+  }else if(scope==='setup'){
+    data.cfg=S.cfg;data.students=S.students;data.teachers=S.teachers;data.assign=S.assign;
+  }else{COLS.forEach(function(c){data[c]=S[c]})}
+  return JSON.stringify({app:'dcp',v:1,scope:scope,exported:Date.now(),data:data});
+}
+async function importJSON(text,replace){
+  var o;try{o=JSON.parse(text)}catch(e){toast('That file is not a valid marks file.',true);return}
+  if(!o||o.app!=='dcp'||!o.data){toast('That file is not a valid marks file.',true);return}
+  var n=0;
+  for(var ci=0;ci<COLS.length;ci++){
+    var col=COLS[ci],src=o.data[col]||{},ids=Object.keys(src);
+    for(var i=0;i<ids.length;i++){
+      var id=ids[i],val=src[id],cur=S[col][id],take=false;
+      if(col==='papers'&&!replace&&cur){var mg=JSON.parse(JSON.stringify(cur)),chg=false;mg.papers=mg.papers||{};Object.keys(val.papers||{}).forEach(function(pk){var np=val.papers[pk],op=mg.papers[pk];if(!op||(np.updatedAt||0)>(op.updatedAt||0)){mg.papers[pk]=np;chg=true}});if(chg){await safe(function(){return P.set('papers',id,mg)});n++}continue}
+      if(replace)take=true;
+      else if(!cur)take=true;
+      else if(col==='marks'&&(val.updatedAt||0)>(cur.updatedAt||0))take=true;
+      if(col==='cfg'&&!replace)take=!cur;
+      if(take){var ok=await safe(function(){return P.set(col,id,val)});if(ok===undefined&&!canWrite)return;n++}
+    }
+  }
+  toast('Imported '+n+' record'+(n===1?'':'s'));
+}
+function pickFile(accept,cb,asBuffer){
+  var inp=document.createElement('input');inp.type='file';inp.accept=accept;
+  inp.onchange=function(){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){cb(r.result,f.name)};asBuffer?r.readAsArrayBuffer(f):r.readAsText(f)};
+  inp.click();
+}
+
+/* ---------- views ---------- */
+function modeChip(){
+  if(mode==='cloud')return canWrite?'<span class="chip live"><i></i>Shared · live</span>':'<span class="chip"><i></i>View only</span>';
+  return '<span class="chip local" title="Marks are stored on this device only"><i></i>This device only</span>';
+}
+function topbar(){
+  var c=cfg();
+  var who=sess?'<span class="chip">'+(isAdmin()?'Admin':esc(tname(me())||'Teacher'))+'</span><button class="btn sm" data-act="logout">Log out</button>':'';
+  return '<header class="top"><div class="wrap"><div class="brand"><b>'+esc(c?c.college:DEFAULT_COLLEGE)+'</b><span>B.Pharm internal assessment marks</span></div>'+modeChip()+who+'</div></header>';
+}
+function field(id,label,type,ph,val){return '<label class="f">'+label+'<input id="'+id+'" type="'+(type||'text')+'" placeholder="'+esc(ph||'')+'" value="'+esc(val||'')+'" autocomplete="off"></label>'}
+function setupView(){
+  var h='<div class="wrap auth">';
+  if(mode==='cloud'&&!canWrite)return h+'<div class="panel"><h2>Setup pending</h2><p class="muted">The admin has not set up this portal yet. Please open it again after the admin finishes setup.</p></div></div>';
+  h+='<div class="panel"><h2>First-time setup</h2><p class="muted" style="margin:0">Whoever completes this page becomes the admin. Do this before sharing the link with teachers.</p>'+
+    field('su-college','College name','text','',DEFAULT_COLLEGE)+
+    field('su-admin','Admin password (only you)','password','At least 4 characters')+
+    field('su-college-pw','College password (you give this to teachers)','password','At least 4 characters')+
+    '<button class="btn pri" data-act="setup">Create portal</button><p class="small muted" style="margin:0">Semester I student list (105 students), a sample question paper format and all subjects for Semesters I–VI and VIII are loaded for you. You can edit everything later.</p>';
+  if(mode==='local')h+='<hr style="border:0;border-top:1px solid var(--line);width:100%"><p class="small muted" style="margin:0"><b>Teacher on a new device?</b> Ask the admin for the setup file, then load it here.</p><button class="btn" data-act="load-setup">Load setup file from admin</button>';
+  return h+'</div></div>';
+}
+function loginView(){
+  var adm=location.hash==='#admin-access';if(!adm&&V.loginMode==='admin')V.loginMode='login';var m=V.loginMode,h='<div class="wrap auth"><div class="panel">';
+  h+='<div class="seg" role="group">'+['login:Teacher login','register:First time'].concat(adm?['admin:Admin']:[]).map(function(x){var p=x.split(':');return '<button data-act="loginmode" data-m="'+p[0]+'" aria-pressed="'+(m===p[0])+'">'+p[1]+'</button>'}).join('')+'</div>';
+  if(m==='admin'){
+    h+='<h2>Admin login</h2>'+field('lg-admin','Admin password','password')+'<button class="btn pri" data-act="login-admin">Open admin panel</button>';
+  }else if(m==='register'){
+    h+='<h2>Teacher registration</h2><p class="muted small" style="margin:0">Use the college password given by the college. Then choose your own password.</p>'+
+      field('lg-college','College name','text','Type your college name')+field('lg-name','Your full name','text','e.g. Dr. A. K. Sahoo')+
+      field('lg-cpw','College password','password')+field('lg-npw','Create your own password','password','At least 4 characters')+
+      '<button class="btn pri" data-act="register">Register and enter</button>';
+  }else{
+    var opts=Object.keys(S.teachers).filter(function(k){return S.teachers[k].pwHash}).sort(function(a,b){return S.teachers[a].name.localeCompare(S.teachers[b].name)});
+    h+='<h2>Teacher login</h2>'+field('lg-college','College name','text','Type your college name')+
+      '<label class="f">Your name<select id="lg-id" style="width:100%"><option value="">Select your name</option>'+opts.map(function(k){return '<option value="'+esc(k)+'">'+esc(S.teachers[k].name)+'</option>'}).join('')+'</select></label>'+
+      field('lg-pw','Your password','password')+'<button class="btn pri" data-act="login">Log in</button>'+
+      '<p class="small muted" style="margin:0">Not listed? Use “First time”. Forgot your password? Ask the admin to reset it, then register again.</p>';
+  }
+  return h+'</div></div>';
+}
+
+function authView(){
+  var c=cfg(),h='<div class="wrap"><div class="hero"><h1>Internal marks portal</h1><p>'+esc(c?c.college:DEFAULT_COLLEGE)+' · Teachers and admin sign in here.</p><div class="row" style="margin-top:12px"><button class="btn" data-act="jump" data-to="box-tl">Teacher login</button><button class="btn" data-act="jump" data-to="box-rg">Teacher first time</button><button class="btn pri" data-act="jump" data-to="box-ad">Admin login</button></div></div><div class="auth3">';
+  var opts=Object.keys(S.teachers).filter(function(k){return S.teachers[k].pwHash}).sort(function(a,b){return S.teachers[a].name.localeCompare(S.teachers[b].name)});
+  var off='<p class="muted" style="margin:0">The portal has not been set up yet. The admin must create it first (see the Admin box).</p>';
+  /* teacher login */
+  h+='<div class="panel" id="box-tl"><h2>Teacher login</h2>';
+  if(!c)h+=off;else h+='<p class="muted small" style="margin:0">Already registered? Log in with your own password.</p>'+field('tl-college','College name','text','Type your college name')+
+    '<label class="f">Your name<select id="tl-id" style="width:100%"><option value="">Select your name</option>'+opts.map(function(k){return '<option value="'+esc(k)+'">'+esc(S.teachers[k].name)+'</option>'}).join('')+'</select></label>'+
+    field('tl-pw','Your password','password')+'<button class="btn pri" data-act="login">Log in as teacher</button>'+(opts.length?'':'<p class="small muted" style="margin:0">No teacher has registered yet. Use “Teacher first time”.</p>');
+  h+='</div>';
+  /* teacher first time */
+  h+='<div class="panel" id="box-rg"><h2>Teacher first time</h2>';
+  if(!c)h+=off;else h+='<p class="muted small" style="margin:0">New here? Register with the college password given by the college, then choose your own password.</p>'+
+    field('rg-college','College name','text','Type your college name')+field('rg-name','Your full name','text','e.g. Dr. A. K. Sahoo')+
+    field('rg-cpw','College password','password')+field('rg-npw','Create your own password','password','At least 4 characters')+
+    '<button class="btn pri" data-act="register">Register and enter</button>';
+  h+='</div>';
+  /* admin */
+  if(c){
+    h+='<div class="panel" id="box-ad" style="border-color:var(--accent)"><h2>Admin login</h2><p class="muted small" style="margin:0">Admin controls teachers, subjects, deadlines, students and question papers.</p>'+field('ad-pw','Admin password','password')+'<button class="btn pri" data-act="login-admin">Open admin panel</button></div>';
+  }else if(mode==='cloud'&&!canWrite){
+    h+='<div class="panel" id="box-ad" style="border-color:var(--accent)"><h2>Admin login</h2><p class="muted" style="margin:0">The admin has not set up the portal yet. Please open this page again after the admin finishes setup.</p></div>';
+  }else{
+    h+='<div class="panel" id="box-ad" style="border-color:var(--accent)"><h2>Admin login</h2><p class="muted small" style="margin:0"><b>First time: create the admin password.</b> Whoever completes this box becomes the admin. Do this before sharing the link with teachers.</p>'+
+      field('su-college','College name','text','',DEFAULT_COLLEGE)+field('su-admin','Admin password (only you)','password','At least 4 characters')+field('su-college-pw','College password (you give this to teachers)','password','At least 4 characters')+
+      '<button class="btn pri" data-act="setup">Create portal</button><p class="small muted" style="margin:0">Semester I student list (105 students), a sample question paper format and all subjects are loaded for you.</p>'+
+      (mode==='local'?'<button class="btn" data-act="load-setup">Teacher on a new device? Load setup file</button>':'')+'</div>';
+  }
+  return h+'</div></div>';
+}
+function semPicker(){
+  return '<div class="row"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Semester<select data-in="sem">'+[1,2,3,4,5,6,7,8].map(function(s){return '<option value="'+s+'"'+(V.sem===s?' selected':'')+'>Semester '+ROMAN[s]+'</option>'}).join('')+'</select></label>'+
+    '<div class="seg"><button data-act="int" data-i="1" aria-pressed="'+(V.int===1)+'">Internal 1</button><button data-act="int" data-i="2" aria-pressed="'+(V.int===2)+'">Internal 2</button></div></div>';
+}
+function windowNote(){
+  var w=((cfg()&&cfg().windows)||{})[V.sem+'_'+V.int]||{},t=Date.now();
+  if(!w.open&&!w.close)return '<div class="note">No time window set by admin for this internal. Marks can be entered now.</div>';
+  if(w.open&&t<w.open)return '<div class="note warn">Entry opens on <b>'+esc(fmt(w.open))+'</b>.</div>';
+  if(w.close&&t>w.close)return '<div class="note bad">Entry closed on <b>'+esc(fmt(w.close))+'</b>. Sheets are locked. Contact the admin to reopen a sheet.</div>';
+  return '<div class="note ok">Entry open'+(w.close?' until <b>'+esc(fmt(w.close))+'</b> (<span class="cd" data-t="'+w.close+'">'+rel(w.close)+'</span>)':'')+'. Saved marks are locked automatically after the closing time.</div>';
+}
+function subjectTable(admin){
+  var subs=subjects(V.sem),st=students(V.sem).length;
+  if(!subs.length)return '<div class="note">No subjects added for Semester '+ROMAN[V.sem]+' yet.'+(admin?' Add them in the Subjects tab.':' Ask the admin to add them.')+'</div>';
+  var rows=subs.filter(function(s){if(!V.mine||admin)return true;var a=assigned(V.sem,sid(s));return a&&a.teacher===me()}).map(function(s){
+    var id=sid(s),a=assigned(V.sem,id),m=S.marks[K(V.sem,V.int,id)],ls=lockState(V.sem,V.int,id),n=entered(V.sem,V.int,id),fs=fillState(V.sem,V.int,id);
+    var mine=a&&a.teacher===me(),can=admin||mine||!a;
+    var btn=admin?'<button class="btn sm" data-act="open" data-id="'+esc(id)+'">Open</button>':
+      (can&&ls.open)?'<button class="btn sm pri" data-act="open" data-id="'+esc(id)+'">Enter marks</button>':'<button class="btn sm" data-act="open" data-id="'+esc(id)+'">View</button>';
+    var extra='';
+    if(admin){
+      extra='<td><div class="row" style="gap:6px;flex-wrap:nowrap"><select data-unlock="'+esc(id)+'"><option value="3600000">1 hour</option><option value="21600000">6 hours</option><option value="86400000" selected>1 day</option><option value="259200000">3 days</option><option value="604800000">7 days</option></select><button class="btn sm" data-act="unlock" data-id="'+esc(id)+'">Reopen</button><button class="btn sm bad" data-act="lock" data-id="'+esc(id)+'">Lock</button></div></td>';
+    }
+    return '<tr><td class="mono">'+esc(s.code)+'</td><td style="min-width:220px">'+esc(s.name)+'</td><td>'+(a?esc(a.name||tname(a.teacher)):'<span class="muted">Unassigned</span>')+(mine?' <span class="pill p-acc">You</span>':'')+'</td><td class="num">'+(m&&m.max?m.max:'—')+'</td><td class="num">'+n+' / '+st+'</td><td>'+fillPill(fs)+'</td><td>'+lockPill(ls)+'</td><td>'+btn+'</td>'+extra+'</tr>';
+  }).join('');
+  return '<div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Subject</th><th>Teacher</th><th class="num">Max</th><th class="num">Entered</th><th>Status</th><th>Window</th><th></th>'+(admin?'<th>Admin control</th>':'')+'</tr></thead><tbody>'+(rows||'<tr><td colspan="9" class="muted">Nothing to show.</td></tr>')+'</tbody></table></div>';
+}
+function pickView(){
+  var h='<div class="panel"><div class="row between">'+semPicker()+(isAdmin()?'':'<label class="row small" style="gap:6px"><input type="checkbox" data-in="mine"'+(V.mine?' checked':'')+'> Show only my subjects</label>')+'</div></div>';
+  h+='<div style="margin:12px 0">'+windowNote()+'</div>';
+  if(!students(V.sem).length)h+='<div class="note warn" style="margin-bottom:12px">No student list for Semester '+ROMAN[V.sem]+' yet. The admin must add it in the Students tab before marks can be entered.</div>';
+  return h+subjectTable(false);
+}
+
+/* --- marks sheet --- */
+function sheetCtx(){
+  var sh=V.sheet,sub=subjects(sh.sem).filter(function(s){return sid(s)===sh.id})[0];
+  var a=assigned(sh.sem,sh.id),ls=lockState(sh.sem,sh.int,sh.id);
+  var mine=a&&a.teacher===me();
+  var canEdit=canWrite&&(isAdmin()||((mine||!a)&&ls.open));
+  return {sh:sh,sub:sub,a:a,ls:ls,mine:mine,canEdit:canEdit};
+}
+function openSheet(id){
+  var m=S.marks[K(V.sem,V.int,id)];
+  V.sheet={sem:V.sem,int:V.int,id:id};
+  D={max:m&&m.max?String(m.max):'',marks:Object.assign({},m&&m.marks||{}),msg:''};
+  D.base=JSON.stringify([D.max,D.marks]);
+  render();window.scrollTo(0,0);
+}
+function dirty(){return D&&JSON.stringify([D.max,D.marks])!==D.base}
+function sheetBanner(c){
+  var ls=c.ls,h='';
+  if(isAdmin())h='<div class="note warn">You are viewing as admin. Changes you make are recorded in the activity log.</div>';
+  else if(!canWrite)h='<div class="note">View only. You do not have permission to change shared data.</div>';
+  else if(c.a&&!c.mine)h='<div class="note">This subject is assigned to <b>'+esc(c.a.name||tname(c.a.teacher))+'</b>. You can view the marks but not change them.</div>';
+  else if(ls.why==='ext')h='<div class="note warn">Reopened by admin until <b>'+esc(fmt(ls.at))+'</b> (<span class="cd" data-t="'+ls.at+'">'+rel(ls.at)+'</span>). Changes are flagged in the admin log.</div>';
+  else if(ls.open&&ls.at)h='<div class="note ok">Open until <b>'+esc(fmt(ls.at))+'</b> (<span class="cd" data-t="'+ls.at+'">'+rel(ls.at)+'</span>).</div>';
+  else if(ls.open)h='<div class="note ok">Open for entry. No closing time has been set.</div>';
+  else if(ls.why==='early')h='<div class="note warn">Not open yet. Opens on <b>'+esc(fmt(ls.at))+'</b>.</div>';
+  else h='<div class="note bad">Locked. '+(ls.why==='admin'?'The admin locked this sheet.':'The deadline passed on '+esc(fmt(ls.at))+'.')+' Marks cannot be changed. Contact the admin to reopen.</div>';
+  if(!c.a&&c.canEdit&&!isAdmin())h+='<div class="note" style="margin-top:8px">Nobody has taken this subject yet. When you save, it will be assigned to you.</div>';
+  return h;
+}
+function sheetView(){
+  var c=sheetCtx(),sh=c.sh;if(!c.sub){V.sheet=null;D=null;return pickView()}
+  var st=students(sh.sem);
+  var h='<div class="row between" style="margin-bottom:12px"><button class="btn" data-act="back">← Back to subjects</button><span class="muted small">Semester '+ROMAN[sh.sem]+' · Internal '+sh.int+'</span></div>';
+  h+='<div class="panel"><div class="row between"><div class="grow"><h2>'+esc(c.sub.name)+'</h2><div class="muted mono" style="margin-top:2px">'+esc(c.sub.code)+'</div></div>'+
+    '<label class="f" style="width:150px">Maximum marks<input id="mx" type="text" inputmode="decimal" value="'+esc(D.max)+'" '+(c.canEdit?'':'disabled')+' placeholder="e.g. 20"></label></div>'+
+    '<div id="banner" style="margin-top:12px">'+sheetBanner(c)+'</div></div>';
+  if(!st.length)return h+'<div class="note warn" style="margin-top:12px">No student list for this semester. Ask the admin to add it.</div>';
+  h+='<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th class="num" style="width:70px">Roll</th><th>Student name</th><th class="num" style="width:130px">Marks</th></tr></thead><tbody>';
+  st.forEach(function(s){
+    var v=D.marks[s.roll]==null?'':D.marks[s.roll];
+    h+='<tr><td class="num mono">'+esc(s.roll)+'</td><td>'+esc(s.name)+'</td><td class="num"><input class="mk'+(v==='AB'?' ab':'')+'" data-roll="'+esc(s.roll)+'" type="text" inputmode="decimal" autocomplete="off" value="'+esc(v)+'" '+(c.canEdit?'':'disabled')+' aria-label="Marks for '+esc(s.name)+'"></td></tr>';
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="savebar"><span id="cnt" class="grow"></span>'+(c.canEdit?'<button class="btn pri" data-act="save" id="savebtn">Save marks</button>':'')+'</div>';
+  h+='<p class="small muted">Type marks for each student. Enter <b>AB</b> for absent. Press Enter to move to the next student. Marks are visible to all teachers in the Broadsheet after you save.</p>';
+  return h;
+}
+function refreshSheetMeta(){
+  if(!V.sheet||!D)return;
+  var c=sheetCtx(),st=students(V.sheet.sem),max=parseMax(D.max),n=0,bad=0;
+  st.forEach(function(s){var v=D.marks[s.roll];if(v!==undefined&&String(v).trim()!==''){n++;if(!parseMark(v,max).ok)bad++}});
+  var cnt=$('#cnt');if(cnt){cnt.innerHTML='<b>'+n+' / '+st.length+'</b> entered'+(bad?' · <span style="color:var(--bad)">'+bad+' invalid</span>':'')+(dirty()?' · <b style="color:var(--warn)">Unsaved changes</b>':' · <span class="muted">All changes saved</span>')+(D.msg?' · '+esc(D.msg):'')}
+  var b=$('#banner');if(b)b.innerHTML=sheetBanner(c);
+  if(!c.canEdit){$$('.mk,#mx').forEach(function(i){i.disabled=true});var sb=$('#savebtn');if(sb)sb.disabled=true}
+}
+async function saveSheet(){
+  var c=sheetCtx();if(!c.canEdit){toast('This sheet is locked.',true);return}
+  var sh=c.sh,st=students(sh.sem),max=parseMax(D.max),out={},bad=null,any=false;
+  st.forEach(function(s){var v=D.marks[s.roll];if(v===undefined||String(v).trim()==='')return;any=true;var p=parseMark(v,max);if(!p.ok){if(!bad)bad=s.roll;return}out[s.roll]=p.val});
+  if(D.max.trim()!==''&&max===null){toast('Maximum marks must be a number above 0.',true);$('#mx').focus();return}
+  if(any&&max===null){toast('Enter the maximum marks first.',true);$('#mx').focus();return}
+  if(bad!==null){toast('Roll '+bad+' has an invalid mark (must be a number up to '+max+', or AB).',true);var el=$('.mk[data-roll="'+bad+'"]');if(el)el.focus();return}
+  var key=K(sh.sem,sh.int,sh.id),old=S.marks[key]||{marks:{},max:0},changes=[];
+  st.forEach(function(s){var a=old.marks&&old.marks[s.roll]!==undefined?old.marks[s.roll]:'',b=out[s.roll]!==undefined?out[s.roll]:'';if(a!==b)changes.push('Roll '+s.roll+': '+(a===''?'–':a)+' → '+(b===''?'–':b))});
+  var maxChanged=(old.max||0)!==(max||0);
+  if(!changes.length&&!maxChanged&&S.marks[key]){toast('No changes to save.');D.base=JSON.stringify([D.max,D.marks]);refreshSheetMeta();return}
+  var tid=c.a?c.a.teacher:(isAdmin()?'':me());
+  var doc={sem:sh.sem,int:sh.int,id:sh.id,code:c.sub.code,max:max||0,marks:out,teacherId:tid||'',teacherName:tid?tname(tid):'',updatedAt:Date.now(),updatedBy:actor(),rev:(old.rev||0)+1};
+  var btn=$('#savebtn');if(btn){btn.disabled=true;btn.textContent='Saving…'}
+  var r=await safe(async function(){
+    if(!c.a&&!isAdmin()){await P.set('assign',sh.sem+'_'+sh.id,{teacher:me(),name:tname(me()),ts:Date.now()});await logAct({action:'Took subject',sem:sh.sem,int:sh.int,code:c.sub.code,subject:c.sub.name,detail:'Assigned to '+tname(me())})}
+    await P.set('marks',key,doc);return true});
+  if(btn){btn.disabled=false;btn.textContent='Save marks'}
+  if(!r)return;
+  var detail=(maxChanged?'Max marks '+(old.max||'–')+' → '+max+'. ':'')+(changes.length?changes.length+' mark'+(changes.length>1?'s':'')+' changed: '+changes.slice(0,25).join('; ')+(changes.length>25?' …':''):'');
+  var ext=c.ls.why==='ext',adm=isAdmin()&&!c.ls.open;
+  await logAct({action:'Saved marks',sem:sh.sem,int:sh.int,code:c.sub.code,subject:c.sub.name,detail:detail,flag:ext?'Edited while reopened by admin':adm?'Admin edit on locked sheet':''});
+  D.base=JSON.stringify([D.max,D.marks]);D.msg='Saved at '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'});
+  toast('Marks saved. All teachers can see them now.');refreshSheetMeta();
+}
+
+/* --- broadsheet --- */
+function broadView(){
+  var sem=V.sem,subs=subjects(sem),st=students(sem),q=norm(V.bsq),modeB=V.bsMode;
+  var h='<div class="panel"><div class="row between"><div class="row"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Semester<select data-in="sem">'+[1,2,3,4,5,6,7,8].map(function(s){return '<option value="'+s+'"'+(sem===s?' selected':'')+'>Semester '+ROMAN[s]+'</option>'}).join('')+'</select></label>'+
+    '<div class="seg"><button data-act="bsm" data-m="1" aria-pressed="'+(modeB==='1')+'">Internal 1</button><button data-act="bsm" data-m="2" aria-pressed="'+(modeB==='2')+'">Internal 2</button><button data-act="bsm" data-m="both" aria-pressed="'+(modeB==='both')+'">Both</button></div></div>'+
+    '<div class="row"><input type="text" data-in="bsq" placeholder="Search name or roll" value="'+esc(V.bsq)+'" style="width:190px"><button class="btn" data-act="xl">Download Excel</button></div></div></div>';
+  if(!subs.length||!st.length)return h+'<div class="note" style="margin-top:12px">'+(!subs.length?'No subjects':'No students')+' in Semester '+ROMAN[sem]+' yet.</div>';
+  var ints=modeB==='both'?[1,2]:[+modeB];
+  var th1='<tr><th class="s1">Roll</th><th class="s2">Student</th>',th2='<tr><th class="s1 r2"></th><th class="s2 r2">Max marks</th>';
+  subs.forEach(function(s){ints.forEach(function(i,ix){var m=S.marks[K(sem,i,sid(s))];th1+='<th class="num'+(ix===0?' sep':'')+'" title="'+esc(s.name)+'">'+esc(s.code)+(ints.length>1?' · I'+i:'')+'</th>';th2+='<th class="r2 num'+(ix===0?' sep':'')+'">'+(m&&m.max?m.max:'—')+'</th>'})});
+  ints.forEach(function(i,ix){th1+='<th class="num'+(ix===0?' sep':'')+'">Total I'+i+'</th>';th2+='<th class="r2 num'+(ix===0?' sep':'')+'"></th>'});
+  th1+='</tr>';th2+='</tr>';
+  var body='';
+  st.forEach(function(s){
+    if(q&&norm(s.name).indexOf(q)<0&&norm(s.roll).indexOf(q)<0)return;
+    var r='<tr><td class="s1 mono">'+esc(s.roll)+'</td><td class="s2" style="white-space:nowrap">'+esc(s.name)+'</td>',tot={1:0,2:0},mx={1:0,2:0};
+    subs.forEach(function(sub){ints.forEach(function(i,ix){
+      var m=S.marks[K(sem,i,sid(sub))],v=m&&m.marks?m.marks[s.roll]:undefined,has=v!==undefined&&v!=='';
+      if(has&&v!=='AB'){tot[i]+=parseFloat(v);if(m.max)mx[i]+=m.max}
+      r+='<td class="num mono'+(v==='AB'?' ab':'')+(ix===0?' sep':'')+'">'+(has?esc(v):'<span class="muted">·</span>')+'</td>';
+    })});
+    ints.forEach(function(i,ix){r+='<td class="num mono'+(ix===0?' sep':'')+'"><b>'+(mx[i]?tot[i]+' / '+mx[i]:'—')+'</b></td>'});
+    body+=r+'</tr>';
+  });
+  h+='<div class="tbl-wrap bs" style="margin-top:12px;max-height:72vh;overflow:auto"><table><thead>'+th1+th2+'</thead><tbody>'+body+'</tbody></table></div>';
+  h+='<p class="small muted">Dot = not entered yet. AB = absent. Hover a subject code to see the full name. Totals count only entered subjects.</p>';
+  return h;
+}
+
+/* --- teacher profile --- */
+function profileView(){
+  var id=me(),t=S.teachers[id];if(!t)return '';
+  var mine=[];Object.keys(S.assign).forEach(function(k){var a=S.assign[k];if(a.teacher!==id)return;var p=k.split('_'),sem=+p[0],sidv=p.slice(1).join('_');var sub=subjects(sem).filter(function(s){return sid(s)===sidv})[0];if(sub)mine.push({sem:sem,sub:sub})});
+  mine.sort(function(a,b){return a.sem-b.sem});
+  var h='<div class="grid2"><div class="panel"><h3>'+esc(t.name)+'</h3><p class="muted small" style="margin:4px 0 12px">Your subjects</p>'+
+    (mine.length?mine.map(function(m){return '<div style="padding:6px 0;border-bottom:1px solid var(--line)"><span class="mono small muted">Sem '+ROMAN[m.sem]+' · '+esc(m.sub.code)+'</span><br>'+esc(m.sub.name)+'</div>'}).join(''):'<p class="muted">No subjects yet. Open “Enter marks” and pick one.</p>')+'</div>'+
+    '<div class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>Change password</h3>'+field('pw-old','Current password','password')+field('pw-new','New password','password','At least 4 characters')+'<button class="btn pri" data-act="chpw">Update password</button></div></div>';
+  if(mode==='local')h+='<div class="panel"><h3>Share your entries</h3><p class="muted small">Marks are stored on this device. Save a file of your entries and send it to the admin (for example in the WhatsApp group). The admin loads it to merge everyone’s marks.</p><div class="row"><button class="btn" data-act="exp-mine">Save my entries file</button><button class="btn" data-act="imp-merge">Load a file from others</button></div></div>';
+  return h;
+}
+
+/* --- admin --- */
+function adminShell(){
+  var tabs=[['dash','Dashboard'],['papers','Question papers'],['fmt','Paper format'],['broad','Broadsheet'],['dead','Deadlines'],['subj','Subjects'],['stud','Students'],['teach','Teachers'],['log','Activity'],['set','Settings']];
+  var h='<div class="wrap"><div class="tabs" role="tablist">'+tabs.map(function(t){return '<button class="tab" role="tab" data-act="atab" data-t="'+t[0]+'" aria-selected="'+(V.atab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+  var f={dash:dashView,papers:adminPapersView,fmt:fmtView,broad:broadView,dead:deadView,subj:subjView,stud:studView,teach:teachView,log:logView,set:setView}[V.atab];
+  if(V.sheet&&D&&V.atab==='dash')h+=sheetView();else h+=f();
+  return h+'</div>';
+}
+function dashView(){
+  var tot=0,done=0,part=0,none=0,locked=0;
+  for(var sem=1;sem<=8;sem++)subjects(sem).forEach(function(s){[1,2].forEach(function(i){tot++;var fs=fillState(sem,i,sid(s));if(fs==='done')done++;else if(fs==='part')part++;else none++;if(!lockState(sem,i,sid(s)).open)locked++})});
+  var day=Date.now()-86400000,flags=Object.keys(S.log).filter(function(k){var l=S.log[k];return l.flag&&l.ts>day}).length;
+  var h='<div class="stats"><div class="stat"><b>'+Object.keys(S.teachers).length+'</b><span>Teachers registered</span></div><div class="stat"><b>'+done+' / '+tot+'</b><span>Mark sheets complete</span></div><div class="stat"><b>'+part+'</b><span>In progress</span></div><div class="stat"><b>'+locked+'</b><span>Locked sheets</span></div><div class="stat"><b>'+allPapers().filter(function(x){return x.p.status==='submitted'}).length+'</b><span>Question papers submitted</span></div><div class="stat"><b style="color:'+(flags?'var(--warn)':'inherit')+'">'+flags+'</b><span>Flagged changes (24 h)</span></div></div>';
+  if(flags)h+='<div class="note warn" style="margin-bottom:12px"><b>'+flags+' change'+(flags>1?'s were':' was')+' made on reopened or locked sheets in the last 24 hours.</b> See the Activity tab for who changed what.</div>';
+  h+='<div class="panel"><div class="row between">'+semPicker()+'</div></div><div style="margin:12px 0">'+windowNote()+'</div>'+subjectTable(true);
+  var recent=Object.keys(S.log).map(function(k){return S.log[k]}).sort(function(a,b){return b.ts-a.ts}).slice(0,6);
+  if(recent.length)h+='<div class="panel" style="margin-top:14px"><h3 style="margin-bottom:8px">Latest activity</h3>'+recent.map(function(l){return '<div class="small" style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted">'+esc(fmt(l.ts))+'</span> · <b>'+esc(l.who)+'</b> · '+esc(l.action)+(l.code?' · '+esc(l.code)+' I'+l.int:'')+(l.flag?' <span class="pill p-warn">'+esc(l.flag)+'</span>':'')+'</div>'}).join('')+'</div>';
+  return h;
+}
+function deadView(){
+  var c=cfg(),w=c.windows||{};
+  var h='<div class="panel"><h3>Entry time windows</h3><p class="muted small" style="margin:4px 0 0">Set when teachers can enter marks for each internal. When the closing time passes, every sheet locks automatically. Leave blank for no limit. You can reopen a single subject from the Dashboard.</p></div><div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Semester</th><th>Internal</th><th>Opens</th><th>Closes</th><th>Now</th></tr></thead><tbody>';
+  for(var s=1;s<=8;s++)[1,2].forEach(function(i){var x=w[s+'_'+i]||{},t=Date.now();
+    var st=(!x.open&&!x.close)?'<span class="pill p-none">No limit</span>':(x.open&&t<x.open)?'<span class="pill p-none">Not open yet</span>':(x.close&&t>x.close)?'<span class="pill p-bad">Closed</span>':'<span class="pill p-ok">Open</span>';
+    h+='<tr><td>Semester '+ROMAN[s]+'</td><td>Internal '+i+'</td><td><input type="datetime-local" data-w="'+s+'_'+i+'" data-k="open" value="'+toLocalInput(x.open)+'"></td><td><input type="datetime-local" data-w="'+s+'_'+i+'" data-k="close" value="'+toLocalInput(x.close)+'"></td><td>'+st+'</td></tr>'});
+  return h+'</tbody></table></div><div class="row" style="margin-top:12px"><button class="btn pri" data-act="save-windows">Save all time windows</button></div>';
+}
+function subjView(){
+  var sem=V.sem,subs=subjects(sem),tl=Object.keys(S.teachers).sort(function(a,b){return S.teachers[a].name.localeCompare(S.teachers[b].name)});
+  var h='<div class="panel"><div class="row between"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Semester<select data-in="sem">'+[1,2,3,4,5,6,7,8].map(function(s){return '<option value="'+s+'"'+(sem===s?' selected':'')+'>Semester '+ROMAN[s]+'</option>'}).join('')+'</select></label><span class="muted small">Assign a teacher to each subject. A teacher can also take an unassigned subject by saving marks.</span></div></div>';
+  h+='<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Code</th><th>Subject name</th><th>Teacher</th><th></th></tr></thead><tbody>';
+  subs.forEach(function(s,ix){var id=sid(s),a=assigned(sem,id);
+    h+='<tr><td><input type="text" class="mono" style="width:130px" data-sub="'+ix+'" data-k="code" value="'+esc(s.code)+'"></td><td style="min-width:240px"><input type="text" data-sub="'+ix+'" data-k="name" value="'+esc(s.name)+'"></td><td><select data-assign="'+esc(id)+'"><option value="">Unassigned</option>'+tl.map(function(t){return '<option value="'+esc(t)+'"'+(a&&a.teacher===t?' selected':'')+'>'+esc(S.teachers[t].name)+'</option>'}).join('')+'</select></td><td><button class="btn sm bad" data-act="del-sub" data-i="'+ix+'" data-confirm="Click again to remove">Remove</button></td></tr>'});
+  if(!subs.length)h+='<tr><td colspan="4" class="muted">No subjects yet for this semester.</td></tr>';
+  h+='</tbody></table></div><div class="panel" style="margin-top:12px"><h3 style="margin-bottom:8px">Add a subject</h3><div class="row"><input id="ns-code" type="text" placeholder="Code, e.g. BP701T" style="width:170px"><input id="ns-name" type="text" placeholder="Subject name" class="grow"><button class="btn pri" data-act="add-sub">Add subject</button></div></div>';
+  return h+'<p class="small muted">Changing a code after marks were entered detaches those marks from the subject. Edit names freely.</p>';
+}
+function studView(){
+  var sem=V.stSem,list=students(sem);
+  var h='<div class="panel"><div class="row between"><label class="f" style="flex-direction:row;align-items:center;gap:8px">Semester<select data-in="stsem">'+[1,2,3,4,5,6,7,8].map(function(s){return '<option value="'+s+'"'+(sem===s?' selected':'')+'>Semester '+ROMAN[s]+' ('+students(s).length+')</option>'}).join('')+'</select></label>'+
+    '<div class="row"><button class="btn" data-act="st-file">Import Excel / CSV</button><select id="cp-from"><option value="">Copy list from…</option>'+[1,2,3,4,5,6,7,8].filter(function(s){return s!==sem&&students(s).length}).map(function(s){return '<option value="'+s+'">Semester '+ROMAN[s]+'</option>'}).join('')+'</select><button class="btn" data-act="st-copy" data-confirm="Click again to replace">Copy</button></div></div>'+
+    '<details style="margin-top:10px"><summary>Paste from Excel</summary><p class="small muted">Paste columns: Roll no, Name, DOA (roll and date optional). A header row is detected automatically. This replaces the list.</p><textarea id="st-paste" rows="5" placeholder="Roll no&#9;Name&#9;DOA"></textarea><div style="margin-top:8px"><button class="btn pri" data-act="st-paste" data-confirm="Click again to replace">Replace list with pasted data</button></div></details></div>';
+  h+='<div class="note warn" style="margin:12px 0">Marks are stored against roll numbers. Do not renumber students after teachers have started entering marks.</div>';
+  h+='<div class="tbl-wrap" style="max-height:62vh;overflow:auto"><table><thead><tr><th style="width:90px">Roll</th><th>Name</th><th style="width:130px">DOA</th><th></th></tr></thead><tbody>';
+  list.forEach(function(s,ix){h+='<tr><td><input type="text" class="mono" data-st="'+ix+'" data-k="roll" value="'+esc(s.roll)+'" style="width:76px"></td><td><input type="text" data-st="'+ix+'" data-k="name" value="'+esc(s.name)+'"></td><td class="mono small">'+esc(fmtDate(s.doa))+'</td><td><button class="btn sm bad" data-act="del-st" data-i="'+ix+'" data-confirm="Click again to remove">Remove</button></td></tr>'});
+  if(!list.length)h+='<tr><td colspan="4" class="muted">No students in this semester yet.</td></tr>';
+  h+='</tbody></table></div><div class="panel" style="margin-top:12px"><div class="row"><input id="as-roll" type="text" placeholder="Roll" style="width:90px"><input id="as-name" type="text" placeholder="Student name" class="grow"><button class="btn pri" data-act="add-st">Add student</button></div></div>';
+  return h;
+}
+function teachView(){
+  var ids=Object.keys(S.teachers).sort(function(a,b){return S.teachers[a].name.localeCompare(S.teachers[b].name)});
+  var h='<div class="panel"><h3 style="margin-bottom:8px">Create a teacher login</h3><div class="row"><input id="nt-name" type="text" placeholder="Teacher full name" class="grow" style="min-width:200px"><input id="nt-pw" type="password" placeholder="Password for the teacher (optional)" class="grow" style="min-width:200px"><button class="btn pri" data-act="add-teacher">Add teacher</button></div><p class="small muted" style="margin:8px 0 0">Give the teacher the name and password you set here. They log in with “Teacher login” and can change the password in My profile. If you leave the password blank, the teacher registers with the college password.</p></div>';
+  h+='<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Name</th><th>Status</th><th class="num">Subjects</th><th>Set new password</th><th></th></tr></thead><tbody>';
+  ids.forEach(function(id){var t=S.teachers[id],n=Object.keys(S.assign).filter(function(k){return S.assign[k].teacher===id}).length;
+    h+='<tr><td>'+esc(t.name)+'</td><td>'+(t.pwHash?'<span class="pill p-ok">Registered</span>':'<span class="pill p-warn">Password not set</span>')+'</td><td class="num">'+n+'</td><td><div class="row" style="gap:6px;flex-wrap:nowrap"><input type="password" id="sp-'+esc(id)+'" placeholder="New password" style="width:140px"><button class="btn sm" data-act="set-pw" data-id="'+esc(id)+'">Set</button></div></td><td><div class="row" style="gap:6px"><button class="btn sm" data-act="reset-pw" data-id="'+esc(id)+'" data-confirm="Click again to reset">Reset password</button><button class="btn sm bad" data-act="del-teacher" data-id="'+esc(id)+'" data-confirm="Click again to remove">Remove</button></div></td></tr>'});
+  if(!ids.length)h+='<tr><td colspan="5" class="muted">No teachers yet.</td></tr>';
+  return h+'</tbody></table></div><p class="small muted">After a reset the teacher uses “Teacher first time” with the college password and sets a new password, or you can set a new password for them directly. Removing a teacher keeps the marks they entered.</p>';
+}
+function logView(){
+  var rows=Object.keys(S.log).map(function(k){return S.log[k]}).sort(function(a,b){return b.ts-a.ts}).filter(function(l){return !V.logFlag||l.flag});
+  var h='<div class="panel row between"><div><h3>Activity log</h3><span class="muted small">Every save, reopen, lock and password change, newest first.</span></div><label class="row small" style="gap:6px"><input type="checkbox" data-in="logflag"'+(V.logFlag?' checked':'')+'> Flagged only</label></div><div class="tbl-wrap" style="margin-top:12px;max-height:70vh;overflow:auto"><table><thead><tr><th>Time</th><th>Who</th><th>Action</th><th>Subject</th><th>Details</th></tr></thead><tbody>';
+  rows.forEach(function(l){h+='<tr'+(l.flag?' class="flag"':'')+'><td class="small" style="white-space:nowrap">'+esc(fmt(l.ts))+'</td><td>'+esc(l.who)+'</td><td>'+esc(l.action)+(l.flag?'<br><span class="pill p-warn">'+esc(l.flag)+'</span>':'')+'</td><td class="small">'+(l.code?esc(l.code)+' · I'+l.int+' · Sem '+ROMAN[l.sem]+'<br>'+esc(l.subject||''):'')+'</td><td class="small" style="min-width:260px">'+esc(l.detail||'')+'</td></tr>'});
+  if(!rows.length)h+='<tr><td colspan="5" class="muted">No activity yet.</td></tr>';
+  return h+'</tbody></table></div>';
+}
+function setView(){
+  var c=cfg();
+  var h='<div class="grid2"><div class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>College</h3>'+field('st-college','College name','text','',c.college)+'<button class="btn pri" data-act="save-college">Save name</button></div>'+
+    '<div class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>College password</h3><p class="muted small" style="margin:0">Give this to teachers for first-time registration only.</p>'+field('st-cpw','New college password','password','At least 4 characters')+'<button class="btn pri" data-act="save-cpw">Change college password</button></div>'+
+    '<div class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>Admin password</h3>'+field('st-apw','New admin password','password','At least 4 characters')+'<button class="btn pri" data-act="save-apw">Change admin password</button></div></div>';
+  h+='<div class="panel"><h3>Export and backup</h3><div class="row" style="margin-top:10px"><button class="btn pri" data-act="xl-all">Download all semesters (Excel)</button><button class="btn" data-act="exp-all">Save full backup</button><button class="btn" data-act="imp-merge">Load backup (merge)</button><button class="btn" data-act="imp-replace" data-confirm="Click again: this overwrites setup data">Load backup (replace everything)</button>'+(mode==='local'?'<button class="btn" data-act="exp-setup">Save setup file for teachers</button>':'')+'</div></div>';
+  if(mode==='cloud')h+='<div class="note" style="margin-top:12px">Shared mode is on. Teachers must be added to this page as Contributors so they can save marks. Passwords are checked inside the page, so use this portal for internal marks collection and keep an Excel backup.</div>';
+  return h;
+}
+
+
+/* --- question papers --- */
+var FD=null,PF=null;
+var DEFAULT_FORMAT={title:'Internal Assessment Question Paper',duration:'1 Hour',instructions:'1. All questions are compulsory unless stated otherwise.\n2. Write legibly.\n3. Figures to the right indicate full marks.',sections:[
+ {name:'Section A',label:'Multiple Choice Questions',kind:'mcq',count:5,marks:1,attempt:0,note:'Choose the correct option.'},
+ {name:'Section B',label:'Short Answer Questions',kind:'short',count:5,marks:2,attempt:0,note:'Answer all questions.'},
+ {name:'Section C',label:'Long Answer Questions',kind:'long',count:3,marks:5,attempt:2,note:'Answer any TWO questions.'}]};
+var KIND={mcq:'Multiple choice',short:'Short answer',long:'Long answer'};
+function pfmt(){var c=cfg();return (c&&c.paperFormat)||DEFAULT_FORMAT}
+function fmtTotal(f){return f.sections.reduce(function(t,s){return t+s.marks*(s.attempt||s.count)},0)}
+function paperDocId(){return mode==='cloud'?myUid:me()}
+function allPapers(){var r=[];Object.keys(S.papers).forEach(function(did){var d=S.papers[did];if(d&&d.papers)Object.keys(d.papers).forEach(function(k){r.push({did:did,key:k,p:d.papers[k]})})});return r}
+function findPaper(sem,int,id){var k=K(sem,int,id),r=null;allPapers().forEach(function(x){if(x.key===k)r=x});return r}
+function paperPill(p){if(!p)return '<span class="pill p-none">Not started</span>';if(p.received)return '<span class="pill p-ok">Received by admin</span>';if(p.status==='submitted')return '<span class="pill p-acc">Submitted</span>';return '<span class="pill p-warn">Draft</span>'}
+function paperInner(p,withKey){
+  var f=p.fmt||pfmt(),c=cfg(),tot=fmtTotal(f),n=0,key=[];
+  var h='<div style="text-align:center"><div style="font-size:18pt;font-weight:bold">'+esc(c?c.college:DEFAULT_COLLEGE)+'</div><div style="font-size:12pt">'+esc(f.title)+' – Internal '+p.int+'</div></div>';
+  h+='<table style="width:100%;border-collapse:collapse;margin:10px 0;font-size:11pt"><tr><td><b>Subject:</b> '+esc(p.subject)+' ('+esc(p.code)+')</td><td style="text-align:right"><b>Max. Marks:</b> '+tot+'</td></tr><tr><td><b>Semester:</b> '+ROMAN[p.sem]+' B.Pharm</td><td style="text-align:right"><b>Time:</b> '+esc(f.duration)+'</td></tr></table><hr>';
+  if(f.instructions)h+='<p style="font-size:10.5pt;margin:6px 0"><b>General instructions</b><br>'+esc(f.instructions).replace(/\n/g,'<br>')+'</p>';
+  f.sections.forEach(function(s,i){
+    var mt=s.attempt?'Answer any '+s.attempt+' × '+s.marks+' = '+(s.attempt*s.marks):s.count+' × '+s.marks+' = '+(s.count*s.marks);
+    h+='<p style="font-weight:bold;margin:16px 0 2px;font-size:11.5pt">'+esc(s.name)+(s.label?' – '+esc(s.label):'')+' <span style="float:right">['+mt+' marks]</span></p>';
+    if(s.note)h+='<p style="font-style:italic;margin:0 0 6px;font-size:10.5pt">'+esc(s.note)+'</p>';
+    ((p.secs&&p.secs[i])||[]).forEach(function(q){
+      n++;h+='<p style="margin:6px 0">Q'+n+'. '+esc(q.q).replace(/\n/g,'<br>')+'</p>';
+      if(s.kind==='mcq'){h+='<p style="margin:0 0 6px 22px">(A) '+esc(q.o[0])+' &nbsp;&nbsp; (B) '+esc(q.o[1])+' &nbsp;&nbsp; (C) '+esc(q.o[2])+' &nbsp;&nbsp; (D) '+esc(q.o[3])+'</p>';key.push('Q'+n+': '+(q.a||'–'))}
+    });
+  });
+  h+='<p style="text-align:center;margin-top:18px">— End of paper —</p>';
+  if(withKey&&key.length)h+='<hr><p><b>Answer key (MCQ) – for admin only</b><br>'+esc(key.join(',   '))+'</p>';
+  if(withKey&&p.notes)h+='<p><b>Note from teacher:</b> '+esc(p.notes).replace(/\n/g,'<br>')+'</p>';
+  return h;
+}
+function wordDoc(inner){return '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Question paper</title><style>body{font-family:"Times New Roman",serif;font-size:12pt}</style></head><body>'+inner+'</body></html>'}
+function paperFile(p){return ('Sem '+ROMAN[p.sem]+' - '+p.code+' - Internal '+p.int+' - Question Paper').replace(/[^A-Za-z0-9 \-]/g,'')+'.doc'}
+function paperPickView(){
+  var f=pfmt(),mineSubs=subjects(V.sem).filter(function(s){var a=assigned(V.sem,sid(s));return a&&a.teacher===me()});
+  var h='<div class="panel"><div class="row between">'+semPicker()+'<span class="muted small">Papers you submit can be read only by the admin.</span></div></div>';
+  h+='<div class="note" style="margin:12px 0">Paper format set by admin: <b>'+esc(f.title)+'</b> · '+f.sections.length+' section'+(f.sections.length>1?'s':'')+' · '+fmtTotal(f)+' marks · '+esc(f.duration)+'</div>';
+  if(!paperDocId())return h+'<div class="note warn">Your account could not be identified, so papers cannot be saved from this view.</div>';
+  if(!mineSubs.length)return h+'<div class="note warn">You have no subject in Semester '+ROMAN[V.sem]+'. Take a subject by saving marks for it in Enter marks, or ask the admin to assign one.</div>';
+  var doc=S.papers[paperDocId()]||{papers:{}};
+  var rows=mineSubs.map(function(s){var id=sid(s),p=doc.papers&&doc.papers[K(V.sem,V.int,id)];
+    return '<tr><td class="mono">'+esc(s.code)+'</td><td style="min-width:220px">'+esc(s.name)+'</td><td>'+paperPill(p)+'</td><td class="small">'+(p?esc(fmt(p.updatedAt)):'—')+'</td><td><button class="btn sm pri" data-act="open-paper" data-id="'+esc(id)+'">'+(p?(p.received?'View':'Edit paper'):'Write paper')+'</button></td></tr>'}).join('');
+  return h+'<div class="tbl-wrap"><table><thead><tr><th>Code</th><th>Subject</th><th>Paper status</th><th>Last saved</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+}
+function openPaper(id){
+  var doc=S.papers[paperDocId()],key=K(V.sem,V.int,id),p=doc&&doc.papers&&doc.papers[key],f=pfmt();
+  var secs=f.sections.map(function(s,i){var arr=[];for(var j=0;j<s.count;j++){var o=(p&&p.secs&&p.secs[i]&&p.secs[i][j])||{};arr.push({q:o.q||'',o:(o.o||[]).concat(['','','','']).slice(0,4),a:o.a||''})}return arr});
+  V.paper={sem:V.sem,int:V.int,id:id};V.pprev=false;
+  PF={secs:secs,notes:p?(p.notes||''):'',status:p?p.status:'new',received:!!(p&&p.received)};
+  PF.base=JSON.stringify([PF.secs,PF.notes]);render();window.scrollTo(0,0);
+}
+function pdirty(){return !!PF&&JSON.stringify([PF.secs,PF.notes])!==PF.base}
+function paperFormView(){
+  var pp=V.paper,sub=subjects(pp.sem).filter(function(s){return sid(s)===pp.id})[0];
+  if(!sub){V.paper=null;PF=null;return paperPickView()}
+  var f=pfmt(),ro=PF.received||!canWrite,h='';
+  h+='<div class="row between" style="margin-bottom:12px"><button class="btn" data-act="pback">← Back to papers</button><span class="muted small">Semester '+ROMAN[pp.sem]+' · Internal '+pp.int+'</span></div>';
+  h+='<div class="panel"><h2>'+esc(sub.name)+'</h2><div class="muted mono" style="margin:2px 0 10px">'+esc(sub.code)+'</div>';
+  h+=PF.received?'<div class="note ok">The admin has received this paper. It can no longer be edited.</div>':PF.status==='submitted'?'<div class="note">Submitted to admin. You can still edit and save until the admin marks it received.</div>':'<div class="note">Write the questions in the format below. Use Save draft to continue later, and Submit when finished. Only the admin can read submitted papers.</div>';
+  h+='<p class="small muted" style="margin:10px 0 0"><b>'+esc(f.title)+'</b> · Max marks '+fmtTotal(f)+' · Time '+esc(f.duration)+'</p>'+(f.instructions?'<p class="small muted" style="margin:4px 0 0;white-space:pre-line">'+esc(f.instructions)+'</p>':'')+'</div>';
+  f.sections.forEach(function(s,i){
+    var mt=s.attempt?'Answer any '+s.attempt+' × '+s.marks+' = '+(s.attempt*s.marks):s.count+' × '+s.marks+' = '+(s.count*s.marks);
+    h+='<div class="panel" style="margin-top:12px"><div class="row between"><h3>'+esc(s.name)+(s.label?' – '+esc(s.label):'')+'</h3><span class="pill p-acc">'+esc(mt)+' marks</span></div>'+(s.note?'<p class="small muted" style="margin:4px 0 10px">'+esc(s.note)+'</p>':'');
+    PF.secs[i].forEach(function(q,j){
+      h+='<div class="qbox"><label class="f">Question '+(j+1)+'<textarea rows="'+(s.kind==='long'?3:2)+'" data-pq="'+i+'.'+j+'" '+(ro?'disabled':'')+'>'+esc(q.q)+'</textarea></label>';
+      if(s.kind==='mcq'){
+        h+='<div class="opts">'+['A','B','C','D'].map(function(L,k){return '<label><b>'+L+'</b><input type="text" data-po="'+i+'.'+j+'.'+k+'" value="'+esc(q.o[k])+'" '+(ro?'disabled':'')+' placeholder="Option '+L+'"></label>'}).join('')+'</div>';
+        h+='<label class="row small" style="gap:8px">Correct answer<select data-pa="'+i+'.'+j+'" '+(ro?'disabled':'')+'><option value="">Select</option>'+['A','B','C','D'].map(function(L){return '<option'+(q.a===L?' selected':'')+'>'+L+'</option>'}).join('')+'</select></label>';
+      }
+      h+='</div>';
+    });
+    h+='</div>';
+  });
+  h+='<div class="panel" style="margin-top:12px"><label class="f">Note to admin (optional)<textarea id="pnotes" rows="2" '+(ro?'disabled':'')+'>'+esc(PF.notes)+'</textarea></label></div>';
+  if(V.pprev)h+='<div style="margin-top:12px"><div class="paperbox">'+paperInner({sem:pp.sem,int:pp.int,subject:sub.name,code:sub.code,secs:PF.secs,notes:'',fmt:f},false)+'</div></div>';
+  h+='<div class="savebar"><span id="pcnt" class="grow"></span><button class="btn" data-act="pprev">'+(V.pprev?'Hide preview':'Preview')+'</button>'+(ro?'':'<button class="btn" data-act="psave">Save draft</button><button class="btn pri" data-act="psubmit">Submit to admin</button>')+'</div>';
+  return h;
+}
+function refreshPaperMeta(){
+  if(!PF||!V.paper)return;var f=pfmt(),t=0,n=0;
+  f.sections.forEach(function(s,i){PF.secs[i].forEach(function(q){t++;var ok=q.q.trim()!==''&&(s.kind!=='mcq'||(q.o.every(function(x){return x.trim()!==''})&&q.a));if(ok)n++})});
+  var e=$('#pcnt');if(e)e.innerHTML='<b>'+n+' / '+t+'</b> questions complete'+(pdirty()?' · <b style="color:var(--warn)">Unsaved changes</b>':' · <span class="muted">Saved</span>');
+}
+async function savePaper(submit){
+  if(!PF||PF.received)return;var pp=V.paper,f=pfmt(),sub=subjects(pp.sem).filter(function(s){return sid(s)===pp.id})[0];
+  if(submit){
+    for(var i=0;i<f.sections.length;i++)for(var j=0;j<PF.secs[i].length;j++){var q=PF.secs[i][j],s=f.sections[i];
+      if(!q.q.trim()||(s.kind==='mcq'&&(!q.o.every(function(x){return x.trim()})||!q.a))){toast(s.name+', question '+(j+1)+' is incomplete.'+(s.kind==='mcq'?' Add all four options and the correct answer.':''),true);var el=$('[data-pq="'+i+'.'+j+'"]');if(el)el.focus();return}}
+  }
+  var did=paperDocId();if(!did){toast('Your account could not be identified. Reload the page and try again.',true);return}
+  var old=S.papers[did]||{owner:me()||'',name:tname(me()),papers:{}},np=JSON.parse(JSON.stringify(old));np.papers=np.papers||{};np.name=tname(me());
+  var key=K(pp.sem,pp.int,pp.id),prev=np.papers[key]||{},wasSub=prev.status==='submitted';
+  np.papers[key]={sem:pp.sem,int:pp.int,id:pp.id,code:sub.code,subject:sub.name,teacherId:me(),teacherName:tname(me()),secs:PF.secs,notes:PF.notes.trim(),fmt:f,status:(submit||wasSub)?'submitted':'draft',submittedAt:submit?Date.now():(prev.submittedAt||0),received:false,updatedAt:Date.now()};
+  np.updatedAt=Date.now();
+  if(JSON.stringify(np).length>240000){toast('Too much text for one teacher account. Shorten some questions.',true);return}
+  var ok=await safe(function(){return P.set('papers',did,np)});if(!ok)return;
+  PF.status=np.papers[key].status;PF.base=JSON.stringify([PF.secs,PF.notes]);
+  if(submit||wasSub)await logAct({action:wasSub&&!submit?'Edited submitted question paper':'Submitted question paper',sem:pp.sem,int:pp.int,code:sub.code,subject:sub.name,flag:wasSub?'Paper changed after submission':''});
+  toast(submit?'Question paper submitted to admin.':'Draft saved.');render();
+}
+function adminPapersView(){
+  if(V.viewPaper){
+    var d=S.papers[V.viewPaper.did],p=d&&d.papers&&d.papers[V.viewPaper.key];
+    if(!p){V.viewPaper=null}else{
+      return '<div class="row between" style="margin-bottom:12px"><button class="btn" data-act="pv-back">← Back to papers</button><div class="row"><span>'+paperPill(p)+'</span>'+(p.received?'':'<button class="btn" data-act="recv">Mark as received</button>')+'<button class="btn pri" data-act="dl-paper">Download for Word</button></div></div><div class="paperbox">'+paperInner(p,true)+'</div><p class="small muted" style="text-align:center">Submitted by '+esc(p.teacherName||'')+' · last saved '+esc(fmt(p.updatedAt))+'</p>';
+    }
+  }
+  var h='<div class="panel"><div class="row between">'+semPicker()+'<button class="btn" data-act="dl-papers">Download all submitted (Word)</button></div></div>';
+  if(mode==='cloud'&&!allPapers().length)h+='<div class="note" style="margin:12px 0">No papers to show yet. Only the owner or an Editor of this page can read question papers, so open this page from that account.</div>';
+  var rows=subjects(V.sem).map(function(s){var id=sid(s),x=findPaper(V.sem,V.int,id),p=x&&x.p,a=assigned(V.sem,id);
+    var view=p&&p.status==='submitted'?'<button class="btn sm pri" data-act="view-paper" data-did="'+esc(x.did)+'" data-key="'+esc(x.key)+'">View</button>':'<span class="muted small">'+(p?'Not submitted yet':'—')+'</span>';
+    return '<tr><td class="mono">'+esc(s.code)+'</td><td style="min-width:220px">'+esc(s.name)+'</td><td>'+(a?esc(a.name||tname(a.teacher)):'<span class="muted">Unassigned</span>')+'</td><td>'+paperPill(p)+'</td><td class="small">'+(p?esc(fmt(p.updatedAt)):'—')+'</td><td>'+view+'</td></tr>'}).join('');
+  return h+'<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Code</th><th>Subject</th><th>Teacher</th><th>Paper</th><th>Last saved</th><th></th></tr></thead><tbody>'+(rows||'<tr><td colspan="6" class="muted">No subjects in this semester.</td></tr>')+'</tbody></table></div>';
+}
+function fmtView(){
+  if(!FD)FD=JSON.parse(JSON.stringify(pfmt()));
+  var h='<div class="panel" style="display:flex;flex-direction:column;gap:10px"><h3>Question paper format</h3><p class="muted small" style="margin:0">Teachers fill their question papers in this format. Set it before teachers start. Papers already saved keep the format they were written in.</p>'+
+   '<div class="grid2"><label class="f">Paper title<input type="text" data-fd="title" value="'+esc(FD.title)+'"></label><label class="f">Time allowed<input type="text" data-fd="duration" value="'+esc(FD.duration)+'" placeholder="e.g. 1 Hour"></label></div>'+
+   '<label class="f">General instructions (one per line)<textarea data-fd="instructions" rows="4">'+esc(FD.instructions)+'</textarea></label></div>';
+  h+='<div class="tbl-wrap" style="margin-top:12px"><table><thead><tr><th>Section name</th><th>Heading</th><th>Type</th><th class="num">Questions to write</th><th class="num">Marks each</th><th class="num">Students answer (0 = all)</th><th>Instruction line</th><th></th></tr></thead><tbody>';
+  FD.sections.forEach(function(s,i){h+='<tr><td><input type="text" style="width:110px" data-fs="'+i+'.name" value="'+esc(s.name)+'"></td><td><input type="text" style="min-width:150px" data-fs="'+i+'.label" value="'+esc(s.label)+'"></td><td><select data-fs="'+i+'.kind">'+Object.keys(KIND).map(function(k){return '<option value="'+k+'"'+(s.kind===k?' selected':'')+'>'+KIND[k]+'</option>'}).join('')+'</select></td><td><input type="number" min="1" max="40" style="width:80px" data-fs="'+i+'.count" value="'+s.count+'"></td><td><input type="number" min="0.5" step="0.5" style="width:80px" data-fs="'+i+'.marks" value="'+s.marks+'"></td><td><input type="number" min="0" style="width:80px" data-fs="'+i+'.attempt" value="'+s.attempt+'"></td><td><input type="text" style="min-width:160px" data-fs="'+i+'.note" value="'+esc(s.note)+'"></td><td><button class="btn sm bad" data-act="del-sec" data-i="'+i+'">Remove</button></td></tr>'});
+  h+='</tbody></table></div><div class="row" style="margin-top:12px"><button class="btn" data-act="add-sec">Add section</button><button class="btn" data-act="reset-fmt">Reset to sample</button><span class="grow"></span><b>Total marks: <span id="fd-total">'+fmtTotal(FD)+'</span></b><button class="btn pri" data-act="save-fmt">Save format</button></div>';
+  return h;
+}
+
+/* ---------- shells ---------- */
+function teacherShell(){
+  var tabs=[['entry','Enter marks'],['papers','Question papers'],['broad','Broadsheet'],['me','My profile']];
+  var h='<div class="wrap"><div class="tabs" role="tablist">'+tabs.map(function(t){return '<button class="tab" role="tab" data-act="ttab" data-t="'+t[0]+'" aria-selected="'+(V.ttab===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>';
+  if(V.ttab==='entry')h+=(V.sheet&&D)?sheetView():pickView();
+  else if(V.ttab==='papers')h+=(V.paper&&PF)?paperFormView():paperPickView();
+  else if(V.ttab==='broad')h+=broadView();
+  else h+=profileView();
+  return h+'</div>';
+}
+function render(){
+  pending=false;
+  var root=$('#app');
+  if(!ready){root.innerHTML='<div class="wrap"><p class="muted" style="padding-top:60px">Loading…</p></div>';return}
+  var body;
+  if(!cfg())body=authView();
+  else if(!sess||(sess.role==='teacher'&&!S.teachers[sess.id])){if(sess){sess=null;ssSet('dcp_sess',null)}body=authView()}
+  else body=isAdmin()?adminShell():teacherShell();
+  root.innerHTML=topbar()+body;
+  if(V.sheet&&D)refreshSheetMeta();
+  if(V.paper&&PF)refreshPaperMeta();
+}
+
+/* ---------- actions ---------- */
+function val(id){var e=$('#'+id);return e?e.value:''}
+function setSess(s){sess=s;ssSet('dcp_sess',s?JSON.stringify(s):null)}
+async function saveCfg(patch){var c=Object.assign({},cfg(),patch);return safe(function(){return P.set('cfg','main',c)})}
+function goSheetBack(){
+  if(dirty()&&!window.__leaveArmed){window.__leaveArmed=true;toast('You have unsaved marks. Press Back again to discard them.',true);setTimeout(function(){window.__leaveArmed=false},4000);return}
+  window.__leaveArmed=false;V.sheet=null;D=null;render();
+}
+var A={
+  jump(el){var b=document.getElementById(el.dataset.to);if(b){b.scrollIntoView({behavior:'smooth',block:'center'});var i=b.querySelector('input,select');if(i)setTimeout(function(){i.focus()},300)}},
+  async setup(){
+    var college=val('su-college').trim(),ap=val('su-admin'),cp=val('su-college-pw');
+    if(!college||ap.length<4||cp.length<4){toast('Enter the college name and two passwords of at least 4 characters.',true);return}
+    var subs={};Object.keys(DEFAULTS.subjects).forEach(function(k){subs[k]=DEFAULTS.subjects[k]});
+    var list=DEFAULTS.students.map(function(r,i){return {roll:String(i+1),name:r[0],doa:r[1]}});
+    var ok=await safe(async function(){
+      await P.set('students','s1',{list:list});
+      await P.set('cfg','main',{college:college,adminHash:await hash(ap),collegeHash:await hash(cp),windows:{},subjects:subs,createdAt:Date.now()});
+      return true});
+    if(!ok)return;
+    setSess({role:'admin'});await logAct({action:'Portal created',detail:'College: '+college});toast('Portal is ready.');render();
+  },
+  'load-setup'(){pickFile('.json,application/json',async function(t){await importJSON(t,true);render()})},
+  loginmode(el){V.loginMode=el.dataset.m;render()},
+  async 'login-admin'(){
+    if(await hash(val('ad-pw'))!==cfg().adminHash){toast('Wrong admin password.',true);return}
+    setSess({role:'admin'});V.atab='dash';render();
+  },
+  async login(){
+    if(norm(val('tl-college'))!==norm(cfg().college)){toast('College name does not match. Type: '+cfg().college,true);return}
+    var id=val('tl-id');if(!id){toast('Select your name.',true);return}
+    if(await hash(val('tl-pw'))!==S.teachers[id].pwHash){toast('Wrong password.',true);return}
+    setSess({role:'teacher',id:id});V.ttab='entry';render();
+  },
+  async register(){
+    var name=val('rg-name').trim().replace(/\s+/g,' '),npw=val('rg-npw');
+    if(norm(val('rg-college'))!==norm(cfg().college)){toast('College name does not match. Type: '+cfg().college,true);return}
+    if(!name){toast('Enter your full name.',true);return}
+    if(await hash(val('rg-cpw'))!==cfg().collegeHash){toast('Wrong college password. Ask the college for it.',true);return}
+    if(npw.length<4){toast('Your own password needs at least 4 characters.',true);return}
+    var id=slug(name.toLowerCase()),ex=S.teachers[id];
+    if(ex&&ex.pwHash){toast('This name is already registered. Use Teacher login.',true);return}
+    var ok=await safe(async function(){await P.set('teachers',id,{name:ex?ex.name:name,pwHash:await hash(npw),createdAt:Date.now()});return true});
+    if(!ok)return;
+    setSess({role:'teacher',id:id});V.ttab='entry';await logAct({action:'Teacher registered',detail:name});render();
+  },
+  logout(){if((dirty()||pdirty())&&!window.__leaveArmed){window.__leaveArmed=true;toast('Unsaved marks will be lost. Press Log out again to continue.',true);setTimeout(function(){window.__leaveArmed=false},4000);return}window.__leaveArmed=false;setSess(null);V.sheet=null;D=null;V.paper=null;PF=null;V.viewPaper=null;FD=null;render()},
+  ttab(el){var t=el.dataset.t;if((V.sheet&&dirty()&&t!=='entry')||(V.paper&&pdirty()&&t!=='papers')){toast('Save your work before leaving this page.',true);return}V.ttab=t;if(t!=='entry'){V.sheet=null;D=null}if(t!=='papers'){V.paper=null;PF=null}render()},
+  atab(el){if(V.sheet&&dirty()){toast('Save your marks before leaving this page.',true);return}V.atab=el.dataset.t;V.sheet=null;D=null;V.viewPaper=null;FD=null;render()},
+  int(el){V.int=+el.dataset.i;ssSet('dcp_int',V.int);render()},
+  open(el){openSheet(el.dataset.id)},
+  back(){goSheetBack()},
+  save(){saveSheet()},
+  bsm(el){V.bsMode=el.dataset.m;render()},
+  xl(){exportExcel([V.sem])},
+  'xl-all'(){exportExcel([1,2,3,4,5,6,7,8].filter(function(s){return students(s).length&&subjects(s).length}))},
+  'open-paper'(el){openPaper(el.dataset.id)},
+  pback(){if(pdirty()&&!window.__leaveArmed){window.__leaveArmed=true;toast('You have unsaved changes. Press Back again to discard them.',true);setTimeout(function(){window.__leaveArmed=false},4000);return}window.__leaveArmed=false;V.paper=null;PF=null;V.pprev=false;render()},
+  psave(){savePaper(false)},
+  psubmit(){savePaper(true)},
+  pprev(){V.pprev=!V.pprev;render()},
+  'view-paper'(el){V.viewPaper={did:el.dataset.did,key:el.dataset.key};render();window.scrollTo(0,0)},
+  'pv-back'(){V.viewPaper=null;render()},
+  async recv(){var d=S.papers[V.viewPaper.did],np=JSON.parse(JSON.stringify(d));var pp=np.papers[V.viewPaper.key];pp.received=true;pp.receivedAt=Date.now();var ok=await safe(function(){return P.set('papers',V.viewPaper.did,np)});if(ok){await logAct({action:'Question paper received',sem:pp.sem,int:pp.int,code:pp.code,subject:pp.subject});toast('Marked as received.')}},
+  'dl-paper'(){var d=S.papers[V.viewPaper.did],p=d.papers[V.viewPaper.key];saveFile(paperFile(p),wordDoc(paperInner(p,true)),'application/msword')},
+  'dl-papers'(){var list=allPapers().filter(function(x){return x.p.sem===V.sem&&x.p.int===V.int&&x.p.status==='submitted'});if(!list.length){toast('No submitted papers for this semester and internal.',true);return}saveFile('Sem '+ROMAN[V.sem]+' - Internal '+V.int+' - Question Papers.doc',wordDoc(list.map(function(x){return paperInner(x.p,true)}).join('<br clear="all" style="page-break-before:always">')),'application/msword')},
+  'add-sec'(){FD.sections.push({name:'Section '+String.fromCharCode(65+FD.sections.length),label:'',kind:'short',count:1,marks:1,attempt:0,note:''});render()},
+  'del-sec'(el){FD.sections.splice(+el.dataset.i,1);render()},
+  'reset-fmt'(){FD=JSON.parse(JSON.stringify(DEFAULT_FORMAT));render()},
+  async 'save-fmt'(){
+    if(!FD.title.trim()){toast('Enter the paper title.',true);return}
+    if(!FD.sections.length){toast('Add at least one section.',true);return}
+    for(var i=0;i<FD.sections.length;i++){var s=FD.sections[i];
+      if(!String(s.name).trim()){toast('Every section needs a name.',true);return}
+      if(!(s.count>=1&&s.count<=40&&Math.floor(s.count)===s.count)){toast(s.name+': questions to write must be a whole number from 1 to 40.',true);return}
+      if(!(s.marks>0)){toast(s.name+': marks each must be above 0.',true);return}
+      if(!(s.attempt>=0&&s.attempt<=s.count&&Math.floor(s.attempt)===s.attempt)){toast(s.name+': students answer must be between 0 and the number of questions.',true);return}}
+    var ok=await saveCfg({paperFormat:JSON.parse(JSON.stringify(FD))});if(ok!==undefined){await logAct({action:'Question paper format updated'});toast('Format saved. Teachers will see it now.')}
+  },
+  async chpw(){
+    var t=S.teachers[me()];if(await hash(val('pw-old'))!==t.pwHash){toast('Current password is wrong.',true);return}
+    if(val('pw-new').length<4){toast('New password needs at least 4 characters.',true);return}
+    var ok=await safe(async function(){await P.set('teachers',me(),Object.assign({},t,{pwHash:await hash(val('pw-new'))}));return true});
+    if(ok){toast('Password updated.');await logAct({action:'Password changed'});render()}
+  },
+  'exp-mine'(){saveFile('My internal marks.json',exportJSON('mine'),'application/json')},
+  'exp-all'(){saveFile('Internal marks backup.json',exportJSON('all'),'application/json')},
+  'exp-setup'(){saveFile('Portal setup file.json',exportJSON('setup'),'application/json')},
+  'imp-merge'(){pickFile('.json,application/json',async function(t){await importJSON(t,false);render()})},
+  'imp-replace'(){pickFile('.json,application/json',async function(t){await importJSON(t,true);render()})},
+  async unlock(el){
+    var id=el.dataset.id,sel=$('[data-unlock="'+id+'"]'),ms=+sel.value,k=K(V.sem,V.int,id);
+    var ok=await safe(function(){return P.set('ctl',k,{locked:false,unlockUntil:Date.now()+ms,by:'Admin',ts:Date.now()})});
+    if(ok===undefined)return;{var sub=subjects(V.sem).filter(function(s){return sid(s)===id})[0];await logAct({action:'Reopened sheet',sem:V.sem,int:V.int,code:sub.code,subject:sub.name,detail:'Reopened until '+fmt(Date.now()+ms)});toast('Sheet reopened.')}
+  },
+  async lock(el){
+    var id=el.dataset.id,k=K(V.sem,V.int,id),sub=subjects(V.sem).filter(function(s){return sid(s)===id})[0];
+    await safe(function(){return P.set('ctl',k,{locked:true,unlockUntil:0,by:'Admin',ts:Date.now()})});
+    await logAct({action:'Locked sheet',sem:V.sem,int:V.int,code:sub.code,subject:sub.name});toast('Sheet locked.');
+  },
+  async 'save-windows'(){
+    var w=Object.assign({},cfg().windows||{});
+    $$('input[data-w]').forEach(function(i){var k=i.dataset.w;w[k]=Object.assign({},w[k]);w[k][i.dataset.k]=fromLocalInput(i.value)});
+    Object.keys(w).forEach(function(k){if(!w[k].open&&!w[k].close)delete w[k]});
+    for(var k in w){if(w[k].open&&w[k].close&&w[k].close<=w[k].open){toast('Closing time must be after opening time (Semester '+ROMAN[+k.split('_')[0]]+', Internal '+k.split('_')[1]+').',true);return}}
+    var ok=await saveCfg({windows:w});if(ok!==undefined){toast('Time windows saved.');await logAct({action:'Time windows updated'})}
+  },
+  async 'add-sub'(){
+    var code=val('ns-code').trim(),name=val('ns-name').trim();if(!code||!name){toast('Enter both code and name.',true);return}
+    var subs=JSON.parse(JSON.stringify(cfg().subjects||{}));subs[V.sem]=(subs[V.sem]||[]);
+    if(subs[V.sem].some(function(s){return slug(s.code)===slug(code)})){toast('That code already exists in this semester.',true);return}
+    subs[V.sem].push({code:code,name:name});
+    if(await saveCfg({subjects:subs})!==undefined)toast('Subject added.');
+  },
+  async 'del-sub'(el){var subs=JSON.parse(JSON.stringify(cfg().subjects));subs[V.sem].splice(+el.dataset.i,1);await saveCfg({subjects:subs});toast('Subject removed.')},
+  async 'add-st'(){
+    var name=val('as-name').trim().toUpperCase(),roll=val('as-roll').trim();if(!name){toast('Enter the student name.',true);return}
+    var list=students(V.stSem).slice();if(!roll)roll=String(list.length+1);
+    if(list.some(function(s){return s.roll===roll})){toast('Roll '+roll+' already exists.',true);return}
+    list.push({roll:roll,name:name,doa:''});
+    if(await safe(function(){return P.set('students','s'+V.stSem,{list:list})})!==undefined)toast('Student added.');
+  },
+  async 'del-st'(el){var list=students(V.stSem).slice();list.splice(+el.dataset.i,1);await safe(function(){return P.set('students','s'+V.stSem,{list:list})});toast('Student removed.')},
+  'st-file'(){
+    pickFile('.xlsx,.xls,.csv',function(buf){
+      var rows;
+      try{if(!window.XLSX)throw 0;var wb=XLSX.read(buf,{type:'array',cellDates:true});rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})}
+      catch(e){toast('Could not read the file. Use the paste option instead.',true);return}
+      applyStudents(rows);
+    },true);
+  },
+  'st-paste'(){var t=val('st-paste').trim();if(!t){toast('Paste your student list first.',true);return}applyStudents(t.split(/\r?\n/).map(function(l){return l.split('\t')}))},
+  async 'st-copy'(){var f=+val('cp-from');if(!f){toast('Choose a semester to copy from.',true);return}var list=students(f).map(function(s){return Object.assign({},s)});await safe(function(){return P.set('students','s'+V.stSem,{list:list})});toast('List copied.')},
+  async 'add-teacher'(){
+    var name=val('nt-name').trim().replace(/\s+/g,' ');if(!name){toast('Enter a name.',true);return}
+    var id=slug(name.toLowerCase());if(S.teachers[id]){toast('This teacher already exists.',true);return}
+    var pw=val('nt-pw');if(pw&&pw.length<4){toast('Password needs at least 4 characters.',true);return}
+    var hp=pw?await hash(pw):'';
+    if(await safe(function(){return P.set('teachers',id,{name:name,pwHash:hp,createdAt:Date.now()})}))toast(pw?'Teacher added with password.':'Teacher added.');
+  },
+  async 'set-pw'(el){var id=el.dataset.id,t=S.teachers[id],pw=val('sp-'+id);if(pw.length<4){toast('Password needs at least 4 characters.',true);return}
+    if(await safe(async function(){await P.set('teachers',id,Object.assign({},t,{pwHash:await hash(pw)}))})){await logAct({action:'Teacher password set by admin',detail:t.name});toast('Password set for '+t.name+'. Tell the teacher.')}},
+  async 'reset-pw'(el){var t=S.teachers[el.dataset.id];await safe(function(){return P.set('teachers',el.dataset.id,Object.assign({},t,{pwHash:''}))});await logAct({action:'Password reset',detail:t.name});toast('Password reset. Teacher can register again.')},
+  async 'del-teacher'(el){var id=el.dataset.id,t=S.teachers[id];await safe(async function(){await P.del('teachers',id);var ks=Object.keys(S.assign).filter(function(k){return S.assign[k].teacher===id});for(var i=0;i<ks.length;i++)await P.del('assign',ks[i])});await logAct({action:'Teacher removed',detail:t.name});toast('Teacher removed.')},
+  async 'save-college'(){var n=val('st-college').trim();if(!n){toast('Enter a college name.',true);return}if(await saveCfg({college:n})!==undefined)toast('College name saved.')},
+  async 'save-cpw'(){var p=val('st-cpw');if(p.length<4){toast('At least 4 characters.',true);return}if(await saveCfg({collegeHash:await hash(p)})!==undefined){toast('College password changed. Tell your teachers.');await logAct({action:'College password changed'})}},
+  async 'save-apw'(){var p=val('st-apw');if(p.length<4){toast('At least 4 characters.',true);return}if(await saveCfg({adminHash:await hash(p)})!==undefined){toast('Admin password changed.');await logAct({action:'Admin password changed'})}}
+};
+async function applyStudents(rows){
+  rows=rows.filter(function(r){return r&&r.some(function(c){return String(c).trim()!==''})});
+  if(!rows.length){toast('No rows found.',true);return}
+  var hdr=rows[0].map(function(c){return String(c).toLowerCase()}),ri=-1,ni=-1,di=-1,start=0;
+  hdr.forEach(function(c,i){if(/roll/.test(c))ri=i;else if(/name/.test(c))ni=i;else if(/doa|date|admission/.test(c))di=i});
+  if(ni>=0)start=1;else{var f=String(rows[0][0]).trim();if(/^\d+$/.test(f)&&rows[0].length>1){ri=0;ni=1;di=2}else{ni=0;di=1}}
+  var list=[];
+  rows.slice(start).forEach(function(r){
+    var name=String(r[ni]==null?'':r[ni]).trim().toUpperCase();if(!name)return;
+    var roll=ri>=0&&String(r[ri]).trim()!==''?String(r[ri]).trim():String(list.length+1);
+    var d=di>=0?r[di]:'',doa='';if(d instanceof Date)doa=d.toISOString().slice(0,10);else if(/^\d{4}-\d{2}-\d{2}/.test(String(d)))doa=String(d).slice(0,10);
+    list.push({roll:roll,name:name,doa:doa});
+  });
+  var seen={},dup=list.filter(function(s){if(seen[s.roll])return true;seen[s.roll]=1;return false});
+  if(dup.length){toast('Duplicate roll number '+dup[0].roll+'. Fix the file and try again.',true);return}
+  if(!list.length){toast('No student names found.',true);return}
+  if(await safe(function(){return P.set('students','s'+V.stSem,{list:list})})!==undefined)toast(list.length+' students saved for Semester '+ROMAN[V.stSem]+'.');
+}
+
+/* ---------- events ---------- */
+var armed=null;
+document.addEventListener('click',function(e){
+  var el=e.target.closest('[data-act]');if(!el)return;
+  if(el.dataset.confirm&&armed!==el){
+    if(armed){armed.textContent=armed.dataset.orig;armed.classList.remove('bad')}
+    armed=el;el.dataset.orig=el.textContent;el.textContent=el.dataset.confirm;
+    setTimeout(function(){if(armed===el){el.textContent=el.dataset.orig;armed=null}},4000);return;
+  }
+  armed=null;
+  var fn=A[el.dataset.act];if(fn)fn(el,e);
+});
+document.addEventListener('input',function(e){
+  var t=e.target,ds=t.dataset||{};
+  if(ds.pq!==undefined&&PF){var a=ds.pq.split('.');PF.secs[a[0]][a[1]].q=t.value;refreshPaperMeta();return}
+  if(ds.po!==undefined&&PF){var b=ds.po.split('.');PF.secs[b[0]][b[1]].o[b[2]]=t.value;refreshPaperMeta();return}
+  if(t.id==='pnotes'&&PF){PF.notes=t.value;refreshPaperMeta();return}
+  if(ds.fd!==undefined&&FD){FD[ds.fd]=t.value;return}
+  if(ds.fs!==undefined&&FD){var c=ds.fs.split('.'),k=c[1];FD.sections[+c[0]][k]=(k==='count'||k==='marks'||k==='attempt')?(t.value===''?NaN:parseFloat(t.value)):t.value;var te=$('#fd-total');if(te)te.textContent=fmtTotal(FD);return}
+  if(t.id==='mx'&&D){D.max=t.value;refreshSheetMeta();return}
+  if(t.classList&&t.classList.contains('mk')&&D){
+    D.marks[t.dataset.roll]=t.value;
+    var max=parseMax(D.max),p=parseMark(t.value,max);
+    t.classList.toggle('bad',!p.ok);t.classList.toggle('ab',p.val==='AB');
+    refreshSheetMeta();
+  }
+});
+document.addEventListener('change',function(e){
+  var t=e.target,d=t.dataset||{};
+  if(d.pa!==undefined&&PF){var pa=d.pa.split('.');PF.secs[pa[0]][pa[1]].a=t.value;refreshPaperMeta();return}
+  if(d.fs!==undefined&&FD){return}
+  if(d.in==='sem'){V.sem=+t.value;ssSet('dcp_sem',V.sem);render()}
+  else if(d.in==='stsem'){V.stSem=+t.value;render()}
+  else if(d.in==='mine'){V.mine=t.checked;render()}
+  else if(d.in==='logflag'){V.logFlag=t.checked;render()}
+  else if(d.in==='bsq'){V.bsq=t.value;render()}
+  else if(d.assign!==undefined){assignTeacher(d.assign,t.value)}
+  else if(d.sub!==undefined){editSubject(+d.sub,d.k,t.value)}
+  else if(d.st!==undefined){editStudent(+d.st,d.k,t.value)}
+});
+document.addEventListener('keydown',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('mk')&&(e.key==='Enter'||e.key==='ArrowDown'||e.key==='ArrowUp')){
+    e.preventDefault();var all=$$('.mk:not([disabled])'),i=all.indexOf(t),n=all[i+(e.key==='ArrowUp'?-1:1)];if(n){n.focus();n.select()}
+  }
+  if(e.key==='Enter'&&t.tagName==='INPUT'&&/^(tl-|rg-|ad-|su-)/.test(t.id)){var pn=t.closest('.panel'),b=pn&&pn.querySelector('.btn.pri');if(b)b.click()}
+});
+window.addEventListener('hashchange',function(){if(ready&&!sess)render()});
+document.addEventListener('focusout',function(){setTimeout(function(){if(pending&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)))changed()},120)});
+window.addEventListener('beforeunload',function(e){if(dirty()||pdirty()){e.preventDefault();e.returnValue=''}});
+async function assignTeacher(id,tid){
+  var k=V.sem+'_'+id,sub=subjects(V.sem).filter(function(s){return sid(s)===id})[0];
+  await safe(async function(){if(tid)await P.set('assign',k,{teacher:tid,name:tname(tid),by:'Admin',ts:Date.now()});else await P.del('assign',k)});
+  await logAct({action:tid?'Assigned subject':'Unassigned subject',sem:V.sem,int:0,code:sub.code,subject:sub.name,detail:tid?'To '+tname(tid):''});toast('Saved.');
+}
+async function editSubject(ix,k,v){
+  v=v.trim();if(!v){toast('This field cannot be empty.',true);render();return}
+  var subs=JSON.parse(JSON.stringify(cfg().subjects));
+  if(k==='code'&&subs[V.sem].some(function(s,i){return i!==ix&&slug(s.code)===slug(v)})){toast('That code already exists.',true);render();return}
+  subs[V.sem][ix][k]=v;await saveCfg({subjects:subs});toast('Saved.');
+}
+async function editStudent(ix,k,v){
+  v=v.trim();if(!v){toast('This field cannot be empty.',true);render();return}
+  var list=students(V.stSem).map(function(s){return Object.assign({},s)});
+  if(k==='roll'&&list.some(function(s,i){return i!==ix&&s.roll===v})){toast('Roll '+v+' already exists.',true);render();return}
+  list[ix][k]=k==='name'?v.toUpperCase():v;await safe(function(){return P.set('students','s'+V.stSem,{list:list})});toast('Saved.');
+}
+
+/* ---------- clock ---------- */
+var lastSig='';
+setInterval(function(){
+  $$('.cd').forEach(function(e){e.textContent=rel(+e.dataset.t)});
+  if(!ready||!cfg())return;
+  var sig=[];for(var s=1;s<=8;s++)subjects(s).forEach(function(x){[1,2].forEach(function(i){sig.push(lockState(s,i,sid(x)).open?1:0)})});
+  sig=sig.join('');
+  if(lastSig&&sig!==lastSig){lastSig=sig;changed();return}
+  lastSig=sig;
+},15000);
+
+/* ---------- boot ---------- */
+P.init().then(function(){
+  ready=true;
+  if(mode==='cloud'&&!canWrite&&sess&&sess.role==='admin'){}
+  render();
+}).catch(function(e){console.error(e);ready=true;render()});
+})();
+</script>
+</body></html>
